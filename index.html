@@ -830,6 +830,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mk.sel{transform:scale(1.25)}
 .medot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
 .leaflet-container{font-family:Barlow,sans-serif}
+.ph{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sh 1.3s linear infinite}
+.ph.ok{animation:none;background:var(--card)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.ph.ok img{opacity:1}
+.ph.big{aspect-ratio:16/9;width:100%}
+.ph .cred{position:absolute;right:8px;bottom:6px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:1px 7px;border-radius:6px;text-decoration:none}
+.tl .ph{float:right;width:88px;height:88px;border-radius:12px;margin:2px 0 8px 12px}
+.sheet .ph.sm{flex:none;width:52px;height:52px;border-radius:10px}
+.facts{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--y) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--y) 45%,var(--line));font-size:15px}
+.facts summary{font-weight:700;cursor:pointer;min-height:28px}
+.facts p{margin:6px 0 0}
+.tl .facts{clear:right}
+@keyframes sh{from{background-position:200% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.ph{animation:none}}
+
 </style>
 </head>
 <body>
@@ -851,6 +866,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <section data-v="harta" id="v-harta"></section>
 
 <section data-v="info" class="info" id="v-info">
+  <p class="note" id="srcnote"></p>
   <h2>De rezervat și de făcut</h2>
   <p class="note">Bifele se salvează doar pe telefonul pe care le faceți.</p>
   <ul class="chk" id="chk"></ul>
@@ -941,43 +957,45 @@ const HOTEL={q:"The Posthouse Berlin, Hallesche Straße 10, Berlin",ll:[52.4996,
 const BER={q:"Flughafen BER Terminal 2",ll:[52.3644,13.5103]};
 const D=[
 {id:"sam",dn:"Sâmbătă",dl:"12 dec",line:"U2",col:"var(--d0)",hex:"#da421e",title:"Sosire, Brandenburg și Gendarmenmarkt",stops:[
- {t:"14:35",n:"Aterizare la BER, Terminalul 2",k:"Zbor",q:BER.q,ll:BER.ll,go:"walking",d:"Zborul W4 3109 din OTP. Aveți doar bagaj de mână, deci ieșiți direct. Gara e sub Terminalul 1, la 5 minute pe jos din T2: urmați indicatoarele „Bahn”.",how:"Cumpărați 4 bilete ABC (5 € / pers.) de la automat sau din aplicația BVG, apoi luați FEX spre Berlin Hbf și coborâți la Potsdamer Platz (19 min, tren la fiecare 15 min)."},
- {t:"15:45",n:"Check-in la The Posthouse",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Lăsați bagajele și luați o pauză scurtă. Pe la 15:50 apune soarele și se aprind luminile.",how:"De la Potsdamer Platz: ~15 min pe jos spre sud, sau S-Bahn o stație până la Anhalter Bahnhof plus 5 min pe jos."},
- {t:"16:45",n:"Târgul de iarnă de la Potsdamer Platz",k:"Târg",big:1,q:"Potsdamer Platz, Berlin",ll:[52.5096,13.376],go:"walking",d:"Primul vin fiert, între turnurile de sticlă. E un târg modern, bun pentru încălzire, nu pentru stat mult.",how:"~15 min pe jos de la hotel, spre nord."},
- {t:"17:30",n:"Memorialul Holocaustului",k:"Obiectiv",q:"Denkmal für die ermordeten Juden Europas, Berlin",ll:[52.5139,13.3787],go:"walking",d:"2.711 blocuri de beton, la 5 minute pe jos de Potsdamer Platz, pe Ebertstraße. Intrați pe aleile dintre ele: seara e o experiență puternică. Se vizitează în liniște, iar pe blocuri nu se urcă."},
- {t:"17:50",n:"Poarta Brandenburg",k:"Obiectiv",big:1,q:"Brandenburger Tor, Berlin",ll:[52.5163,13.3777],go:"walking",d:"Pariser Platz, cu bradul de Crăciun. Aici faceți poza de grup."},
- {t:"18:05",n:"Plimbare pe Unter den Linden",k:"Plimbare",q:"Unter den Linden Friedrichstraße, Berlin",ll:[52.517,13.389],go:"walking",d:"Bulevardul cu tei, iluminat. Mergeți spre est până la Friedrichstraße, apoi la dreapta spre Gendarmenmarkt (~15 min în total)."},
- {t:"18:30",n:"WeihnachtsZauber Gendarmenmarkt",k:"Târg",big:1,q:"Gendarmenmarkt, Berlin",ll:[52.5137,13.3926],go:"walking",d:"Cel mai elegant târg din Berlin, între Domul German, Domul Francez și Konzerthaus. Intrarea e 2 €, are corturi încălzite și scenă cu spectacole. Sâmbăta e deschis până la 23:00."},
- {t:"20:30",n:"Cină la Gendarmerie",k:"Cină",res:1,q:"Hauptstadtrestaurant Gendarmerie, Behrenstraße 42, Berlin",ll:[52.515,13.3921],go:"walking",d:"Behrenstr. 42, la 2 minute de târg. Bucătărie berlineză și franceză, cam 31–50 € de persoană. Rezervare pentru 4 persoane."},
- {t:"22:30",n:"Checkpoint Charlie, în drum spre hotel",k:"Plimbare",q:"Checkpoint Charlie, Berlin",ll:[52.5075,13.3904],go:"walking",d:"Pe jos pe Friedrichstraße (~10 min): fostul punct de trecere dintre Est și Vest, luminat noaptea. De aici mai sunt ~12 minute până la hotel.",how:"Dacă sunteți obosiți, luați U6 de la Französische Straße până la Hallesches Tor (bilet AB, 4 € / pers.)."},
- {t:"22:50",n:"Înapoi la hotel",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Noapte bună. Mâine micul-dejun e de la 8:30, iar plecarea la 10:00."}
+ {t:"14:35",n:"Aterizare la BER, Terminalul 2",w:"Berlin_Brandenburg_Airport",f:"Aeroportul trebuia deschis în 2011, dar s-a deschis abia pe 31 octombrie 2020, după nouă ani de întârzieri și costuri de câteva ori peste buget.",k:"Zbor",q:BER.q,ll:BER.ll,go:"walking",d:"Zborul W4 3109 din OTP. Aveți doar bagaj de mână, deci ieșiți direct. Gara e sub Terminalul 1, la 5 minute pe jos din T2: urmați indicatoarele „Bahn”.",how:"Cumpărați 4 bilete ABC (5 € / pers.) de la automat sau din aplicația BVG, apoi luați FEX spre Berlin Hbf și coborâți la Potsdamer Platz (19 min, tren la fiecare 15 min)."},
+ {t:"15:45",n:"Check-in la The Posthouse",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Lăsați bagajele și luați o pauză scurtă. Pe la 15:50 apune soarele și se aprind luminile.",how:"De la Potsdamer Platz: ~15 min pe jos spre sud, sau S-Bahn o stație până la Anhalter Bahnhof plus 5 min pe jos."},
+ {t:"16:45",n:"Târgul de iarnă de la Potsdamer Platz",w:"Potsdamer_Platz",f:"Înainte de război era una dintre cele mai aglomerate intersecții din Europa; aici a funcționat, din 1924, unul dintre primele semafoare de pe continent, iar o replică a lui stă și azi în piață. Între 1961 și 1989, Zidul trecea chiar prin mijlocul ei, iar locul a rămas un teren viran până la reconstrucția din anii '90.",k:"Târg",big:1,q:"Potsdamer Platz, Berlin",ll:[52.5096,13.376],go:"walking",d:"Primul vin fiert, între turnurile de sticlă. E un târg modern, bun pentru încălzire, nu pentru stat mult.",how:"~15 min pe jos de la hotel, spre nord."},
+ {t:"17:30",n:"Memorialul Holocaustului",w:"Memorial_to_the_Murdered_Jews_of_Europe",f:"Proiectat de arhitectul Peter Eisenman și inaugurat în 2005. Solul e ondulat, iar blocurile au înălțimi diferite, ca să creeze senzația de dezorientare pe măsură ce intri printre ele. Sub memorial e un centru de informare cu poveștile victimelor.",k:"Obiectiv",q:"Denkmal für die ermordeten Juden Europas, Berlin",ll:[52.5139,13.3787],go:"walking",d:"2.711 blocuri de beton, la 5 minute pe jos de Potsdamer Platz, pe Ebertstraße. Intrați pe aleile dintre ele: seara e o experiență puternică. Se vizitează în liniște, iar pe blocuri nu se urcă."},
+ {t:"17:50",n:"Poarta Brandenburg",w:"Brandenburg_Gate",f:"Construită între 1788 și 1791. Napoleon a dus cvadriga de pe acoperiș la Paris în 1806, iar prusacii au adus-o înapoi în 1814. Între 1961 și 1989, poarta stătea în zona interzisă de lângă Zid, iar nimeni nu putea trece prin ea.",k:"Obiectiv",big:1,q:"Brandenburger Tor, Berlin",ll:[52.5163,13.3777],go:"walking",d:"Pariser Platz, cu bradul de Crăciun. Aici faceți poza de grup."},
+ {t:"18:05",n:"Plimbare pe Unter den Linden",w:"Unter_den_Linden",f:"Numele înseamnă „Sub tei”. Teii au fost tăiați în anii '30 pentru lucrările la tunelul S-Bahn și replantați după război.",k:"Plimbare",q:"Unter den Linden Friedrichstraße, Berlin",ll:[52.517,13.389],go:"walking",d:"Bulevardul cu tei, iluminat. Mergeți spre est până la Friedrichstraße, apoi la dreapta spre Gendarmenmarkt (~15 min în total)."},
+ {t:"18:30",n:"WeihnachtsZauber Gendarmenmarkt",w:"Gendarmenmarkt",f:"Numele vine de la regimentul de cavalerie Gens d'armes, care își avea grajdurile aici în secolul al XVIII-lea. Cele două „domuri” gemene, German și Francez, nu sunt catedrale: turnurile au fost adăugate de Frederic cel Mare doar pentru aspect.",k:"Târg",big:1,q:"Gendarmenmarkt, Berlin",ll:[52.5137,13.3926],go:"walking",d:"Cel mai elegant târg din Berlin, între Domul German, Domul Francez și Konzerthaus. Intrarea e 2 €, are corturi încălzite și scenă cu spectacole. Sâmbăta e deschis până la 23:00."},
+ {t:"20:30",n:"Cină la Gendarmerie",w:"",f:"",k:"Cină",res:1,q:"Hauptstadtrestaurant Gendarmerie, Behrenstraße 42, Berlin",ll:[52.515,13.3921],go:"walking",d:"Behrenstr. 42, la 2 minute de târg. Bucătărie berlineză și franceză, cam 31–50 € de persoană. Rezervare pentru 4 persoane."},
+ {t:"22:30",n:"Checkpoint Charlie, în drum spre hotel",w:"Checkpoint_Charlie",f:"„Charlie” vine de la litera C din alfabetul NATO: era al treilea punct de control al Aliaților. În octombrie 1961, tancuri americane și sovietice au stat aici față în față aproape 16 ore. Ghereta de azi e o replică.",k:"Plimbare",q:"Checkpoint Charlie, Berlin",ll:[52.5075,13.3904],go:"walking",d:"Pe jos pe Friedrichstraße (~10 min): fostul punct de trecere dintre Est și Vest, luminat noaptea. De aici mai sunt ~12 minute până la hotel.",how:"Dacă sunteți obosiți, luați U6 de la Französische Straße până la Hallesches Tor (bilet AB, 4 € / pers.)."},
+ {t:"22:50",n:"Înapoi la hotel",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Noapte bună. Mâine micul-dejun e de la 8:30, iar plecarea la 10:00."}
 ]},
 {id:"dum",dn:"Duminică",dl:"13 dec",line:"U6",col:"var(--d1)",hex:"#8c6dab",title:"Reichstag, Insula Muzeelor, Charlottenburg și Kudamm",stops:[
- {t:"08:30",n:"Mic-dejun la hotel",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Micul-dejun e inclus. Plecați la 10:00, cu buletinele la voi pentru Reichstag."},
- {t:"10:30",n:"Cupola Reichstag",k:"Obiectiv",big:1,res:1,q:"Reichstagsgebäude, Platz der Republik 1, Berlin",ll:[52.5186,13.3762],go:"transit",d:"Intrarea e gratuită, dar doar cu rezervare online, pe numele și data nașterii fiecăruia. Veniți cu 15 minute înainte și cu buletinul sau pașaportul. Urcați pe rampa în spirală din cupolă; audioghidul e gratuit. Durează cam o oră.",how:"Plecare la 10:00. Cumpărați biletul de grup 24h AB (35,30 € pentru toți) și validați-l. S-Bahn de la Anhalter Bahnhof până la Brandenburger Tor (2 stații), apoi 5 min pe jos."},
- {t:"12:15",n:"Berliner Dom și Insula Muzeelor",k:"Obiectiv",big:1,q:"Berliner Dom, Berlin",ll:[52.5191,13.401],go:"transit",d:"Duminica, Domul se vizitează de la ora 12. Biletul, cam 15 €, include urcarea pe cupolă (panoramă de la 50 m) și cripta Hohenzollernilor. Dacă nu intrați, faceți turul pe afară: Lustgarten, Altes Museum, malul Spree.",how:"Autobuzul 100 sau 300 de la Reichstag până la Lustgarten (~12 min), pe Unter den Linden. E ca un tur panoramic gratuit."},
- {t:"13:30",n:"Prânz în Nikolaiviertel",k:"Prânz",q:"Nikolaiviertel, Berlin",ll:[52.5168,13.4071],go:"walking",d:"Cel mai vechi cartier al Berlinului, la 10 minute pe jos peste Spree. Găsiți localuri berlineze, de exemplu Georgbraeu (bere proprie, pe malul râului) sau Zum Nußbaum."},
- {t:"15:00",n:"Târgul de la Rotes Rathaus",k:"Târg",big:1,q:"Berliner Weihnachtszeit, Rotes Rathaus, Berlin",ll:[52.5194,13.4069],go:"walking",d:"Are roată panoramică, patinoar în jurul fântânii lui Neptun și o stradă a Berlinului vechi, cu Turnul TV deasupra. Pe la 15:50 se aprind luminile.",how:"Opțional, Turnul TV: urcați doar dacă e senin. Biletele online pornesc de la 20 € și se termină repede, așa că decideți sâmbătă seara."},
- {t:"17:15",n:"Târgul de la Palatul Charlottenburg",k:"Târg",big:1,q:"Weihnachtsmarkt Schloss Charlottenburg, Spandauer Damm 22, Berlin",ll:[52.5208,13.2958],go:"transit",d:"Cel mai romantic târg din Berlin: căsuțe de lemn în fața palatului baroc iluminat. Duminica e deschis până la 22:00.",how:"Plecare pe la 16:30: U2 direct de la Alexanderplatz până la Sophie-Charlotte-Platz (~25 min), apoi 12 min pe jos spre nord."},
- {t:"18:45",n:"Gedächtniskirche și târgul de pe Breitscheidplatz",k:"Târg",q:"Kaiser-Wilhelm-Gedächtniskirche, Berlin",ll:[52.5048,13.335],go:"transit",d:"Biserica lăsată în ruină după bombardamente, înconjurată de târg. Apoi faceți o plimbare scurtă pe Kurfürstendamm. Magazinele sunt închise, dar vitrinele merită.",how:"Autobuzul M45 de la Schloss Charlottenburg / Luisenplatz până la Zoologischer Garten (~15 min), apoi 5 min pe jos."},
- {t:"20:30",n:"Cină la Circolo Popolare",k:"Cină",res:1,q:"Circolo Popolare, Kranzler Eck, Kurfürstendamm, Berlin",ll:[52.5034,13.3318],go:"walking",d:"Trattoria Big Mamma din Kranzler Eck, pe Kudamm, deschisă pe 20 noiembrie 2026. E nouă și foarte căutată, așa că rezervați din timp. Pizza, paste, decor maximalist."},
- {t:"22:30",n:"Înapoi la hotel",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"transit",d:"U1 de la Kurfürstendamm până la Hallesches Tor (direct, ~15 min), apoi 5 min pe jos. Biletul de grup e încă valabil.",how:"Mâine: check-out și bagajele la recepție."}
+ {t:"08:30",n:"Mic-dejun la hotel",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Micul-dejun e inclus. Plecați la 10:00, cu buletinele la voi pentru Reichstag."},
+ {t:"10:30",n:"Cupola Reichstag",w:"Reichstag_building",f:"Clădirea a ars în 1933, iar în 1945 soldații sovietici au ridicat steagul pe acoperișul ei. Cupola de sticlă, proiectată de Norman Foster, s-a deschis în 1999. Conul de oglinzi din centru trimite lumina naturală în sala de plen a Bundestagului, de dedesubt.",k:"Obiectiv",big:1,res:1,q:"Reichstagsgebäude, Platz der Republik 1, Berlin",ll:[52.5186,13.3762],go:"transit",d:"Intrarea e gratuită, dar doar cu rezervare online, pe numele și data nașterii fiecăruia. Veniți cu 15 minute înainte și cu buletinul sau pașaportul. Urcați pe rampa în spirală din cupolă; audioghidul e gratuit. Durează cam o oră.",how:"Plecare la 10:00. Cumpărați biletul de grup 24h AB (35,30 € pentru toți) și validați-l. S-Bahn de la Anhalter Bahnhof până la Brandenburger Tor (2 stații), apoi 5 min pe jos."},
+ {t:"12:00",n:"Berliner Dom",w:"Berlin_Cathedral",f:"Cea mai mare biserică din Berlin, construită între 1894 și 1905. A fost grav avariată în război și restaurată până în 1993. În criptă sunt zeci de sarcofage ale dinastiei Hohenzollern.",k:"Obiectiv",big:1,q:"Berliner Dom, Berlin",ll:[52.5191,13.401],go:"transit",d:"Duminica, Domul se vizitează de la ora 12. Biletul, cam 15 €, include urcarea pe cupolă (panoramă de la 50 m) și cripta Hohenzollernilor. Cam o oră.",how:"Autobuzul 100 sau 300 de la Reichstag până la Lustgarten (~12 min), pe Unter den Linden. E ca un tur panoramic gratuit."},
+ {t:"13:15",n:"Neues Museum: bustul Nefertiti",w:"Neues_Museum",f:"Bustul Nefertiti a fost descoperit în 1912 la Amarna, de echipa arheologului Ludwig Borchardt, iar Egiptul cere de ani buni returnarea lui. Clădirea, ruinată în război, a fost redeschisă în 2009 de arhitectul David Chipperfield, care a lăsat la vedere urmele gloanțelor.",k:"Muzeu",big:1,res:1,q:"Neues Museum, Bodestraße 1-3, Berlin",ll:[52.5206,13.3978],go:"walking",d:"Bustul Nefertiti, vechi de 3.300 de ani, și colecția de Egipt antic. Biletul costă 14 € și se ia online, cu interval de intrare de 15 minute; după aceea stați cât vreți. Cam 1,5 ore.",how:"3 minute pe jos de la Dom, peste Lustgarten. Intrarea e prin James-Simon-Galerie, pe Bodestraße."},
+ {t:"14:50",n:"Prânz în Nikolaiviertel",w:"Nikolaiviertel",f:"Aici s-a născut Berlinul, iar Biserica Sf. Nicolae e cea mai veche din oraș, din secolul al XIII-lea. Majoritatea caselor sunt însă reconstrucții din 1987, făcute de RDG pentru aniversarea de 750 de ani a orașului.",k:"Prânz",q:"Nikolaiviertel, Berlin",ll:[52.5168,13.4071],go:"walking",d:"Un prânz mai târziu, în cel mai vechi cartier al Berlinului, la 10 minute pe jos peste Spree. Găsiți localuri berlineze, de exemplu Georgbraeu (bere proprie, pe malul râului) sau Zum Nußbaum."},
+ {t:"16:00",n:"Târgul de la Rotes Rathaus",w:"Rotes_Rathaus",f:"„Primăria Roșie” își are numele de la cărămida roșie, nu de la politică. E sediul primarului Berlinului și a fost construită între 1861 și 1869.",k:"Târg",big:1,q:"Berliner Weihnachtszeit, Rotes Rathaus, Berlin",ll:[52.5194,13.4069],go:"walking",d:"Are roată panoramică, patinoar în jurul fântânii lui Neptun și o stradă a Berlinului vechi, cu Turnul TV deasupra. La ora asta luminile sunt deja aprinse.",how:"Opțional, Turnul TV: urcați doar dacă e senin. Biletele online pornesc de la 20 €."},
+ {t:"17:45",n:"Târgul de la Palatul Charlottenburg",w:"Charlottenburg_Palace",f:"Cel mai mare palat din Berlin, construit la sfârșitul secolului al XVII-lea pentru Sophie Charlotte, soția regelui Frederic I. Tot cartierul îi poartă numele.",k:"Târg",big:1,q:"Weihnachtsmarkt Schloss Charlottenburg, Spandauer Damm 22, Berlin",ll:[52.5208,13.2958],go:"transit",d:"Cel mai romantic târg din Berlin: căsuțe de lemn în fața palatului baroc iluminat. Duminica e deschis până la 22:00.",how:"Plecare pe la 17:05: U2 direct de la Alexanderplatz până la Sophie-Charlotte-Platz (~25 min), apoi 12 min pe jos spre nord."},
+ {t:"19:15",n:"Gedächtniskirche și târgul de pe Breitscheidplatz",w:"Kaiser_Wilhelm_Memorial_Church",f:"Turnul distrus de bombe în 1943 a fost păstrat ca memorial, iar berlinezii îi spun „Dintele găunos”. Lângă el, biserica nouă din 1961 are pereți din mii de geamuri albastre, care seara strălucesc din interior.",k:"Târg",q:"Kaiser-Wilhelm-Gedächtniskirche, Berlin",ll:[52.5048,13.335],go:"transit",d:"Biserica lăsată în ruină după bombardamente, înconjurată de târg. Apoi faceți o plimbare scurtă pe Kurfürstendamm. Magazinele sunt închise, dar vitrinele merită.",how:"Autobuzul M45 de la Schloss Charlottenburg / Luisenplatz până la Zoologischer Garten (~15 min), apoi 5 min pe jos."},
+ {t:"20:30",n:"Cină la Circolo Popolare",w:"Kurfürstendamm",f:"Kranzler Eck, colțul unde e restaurantul, poartă numele Cafenelei Kranzler, unul dintre simbolurile Berlinului de Vest. Kurfürstendamm a fost pe vremuri un drum de călărie spre pavilionul de vânătoare al principilor electori.",k:"Cină",res:1,q:"Circolo Popolare, Kranzler Eck, Kurfürstendamm, Berlin",ll:[52.5034,13.3318],go:"walking",d:"Trattoria Big Mamma din Kranzler Eck, pe Kudamm, deschisă pe 20 noiembrie 2026. E nouă și foarte căutată, așa că rezervați din timp. Pizza, paste, decor maximalist."},
+ {t:"22:30",n:"Înapoi la hotel",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"transit",d:"U1 de la Kurfürstendamm până la Hallesches Tor (direct, ~15 min), apoi 5 min pe jos. Biletul de grup e încă valabil.",how:"Mâine: check-out și bagajele la recepție."}
 ]},
 {id:"lun",dn:"Luni",dl:"14 dec",line:"U8",col:"var(--d2)",hex:"#2a5fa8",title:"East Side Gallery, Topographie, KaDeWe și zborul",stops:[
- {t:"08:30",n:"Mic-dejun și check-out",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Faceți check-out pe la 9:45 și lăsați bagajele la recepție. Le luați după prânz."},
- {t:"10:20",n:"East Side Gallery",k:"Obiectiv",big:1,q:"East Side Gallery, Mühlenstraße, Berlin",ll:[52.505,13.4397],go:"transit",d:"Cel mai lung segment rămas din Zid: 1,3 km de picturi, printre ele și „Sărutul frățesc”. Mergeți de la Oberbaumbrücke spre Ostbahnhof. Cam o oră.",how:"Cumpărați biletul de grup 24h ABC (37,70 €, include drumul la aeroport). U1 de la Hallesches Tor până la Warschauer Straße (direct, ~15 min)."},
- {t:"12:00",n:"Prânz: Curry 36",k:"Prânz",q:"Curry 36, Mehringdamm 36, Berlin",ll:[52.4936,13.388],go:"transit",d:"Currywurst clasic berlinez, la 10 minute de hotel. Pentru ceva mai așezat, pe Bergmannstraße, alături, sunt multe localuri.",how:"U1 înapoi până la Hallesches Tor (~15 min), apoi 8 min pe jos pe Mehringdamm."},
- {t:"13:00",n:"Luați bagajele de la hotel",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"10 minute pe jos de la Curry 36."},
- {t:"13:20",n:"Topographie des Terrors și Zidul",k:"Obiectiv",big:1,q:"Topographie des Terrors, Niederkirchnerstraße 8, Berlin",ll:[52.5066,13.3837],go:"walking",d:"Intrarea e gratuită (deschis zilnic 10–20) și puteți intra cu bagajele mici. Expoziția despre Gestapo și SS e chiar pe locul fostelor lor sedii. Afară e un segment original din Zid, pe Niederkirchnerstraße. 45–60 min.",how:"~12 min pe jos de la hotel, spre nord."},
- {t:"14:45",n:"KaDeWe și târgul de la Wittenbergplatz",k:"Shopping",big:1,q:"KaDeWe, Tauentzienstraße 21-24, Berlin",ll:[52.5015,13.3411],go:"transit",d:"Luni e deschis 10–20. La etajul 6 e celebrul food hall, iar în fața magazinului e târgul de la Wittenbergplatz. Atenție: tot ce cumpărați trebuie să încapă în bagajul de 40×30×20 cm.",how:"8 min pe jos până la Potsdamer Platz, apoi U2 până la Wittenbergplatz (~8 min)."},
- {t:"18:30",n:"Aeroportul BER, Terminalul 2",k:"Zbor",q:BER.q,ll:BER.ll,go:"transit",d:"Zborul W4 3106 pleacă la 21:20 și ajunge în OTP la 00:30. Fiți la poartă cu cel puțin 30 de minute înainte.",how:"Plecare la 17:30: U2 de la Wittenbergplatz până la Potsdamer Platz, apoi FEX până la Flughafen BER (19 min). Din gara de sub T1, urmați indicatoarele spre T2."},
- {t:"21:20",n:"Zbor spre București",k:"Zbor",q:BER.q,ll:BER.ll,go:"walking",d:"Drum bun acasă!"}
+ {t:"08:30",n:"Mic-dejun și check-out",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Faceți check-out pe la 9:45 și lăsați bagajele la recepție. Le luați după prânz."},
+ {t:"10:20",n:"East Side Gallery",w:"East_Side_Gallery",f:"Cel mai lung segment rămas din Zid, de aproximativ 1,3 km, a fost pictat în 1990 de peste 100 de artiști din 21 de țări. Cea mai fotografiată lucrare e „Sărutul frățesc” dintre Brejnev și Honecker, pictată de Dmitri Vrubel.",k:"Obiectiv",big:1,q:"East Side Gallery, Mühlenstraße, Berlin",ll:[52.505,13.4397],go:"transit",d:"Cel mai lung segment rămas din Zid: 1,3 km de picturi, printre ele și „Sărutul frățesc”. Mergeți de la Oberbaumbrücke spre Ostbahnhof. Cam o oră.",how:"Cumpărați biletul de grup 24h ABC (37,70 €, include drumul la aeroport). U1 de la Hallesches Tor până la Warschauer Straße (direct, ~15 min)."},
+ {t:"12:00",n:"Prânz: Curry 36",w:"Currywurst",f:"Currywurstul a fost inventat la Berlin în 1949 de Herta Heuwer, care a amestecat ketchup cu curry primit de la soldații britanici. Curry 36, de pe Mehringdamm, e unul dintre cele mai cunoscute locuri unde se mănâncă.",k:"Prânz",q:"Curry 36, Mehringdamm 36, Berlin",ll:[52.4936,13.388],go:"transit",d:"Currywurst clasic berlinez, la 10 minute de hotel. Pentru ceva mai așezat, pe Bergmannstraße, alături, sunt multe localuri.",how:"U1 înapoi până la Hallesches Tor (~15 min), apoi 8 min pe jos pe Mehringdamm."},
+ {t:"13:00",n:"Luați bagajele de la hotel",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"10 minute pe jos de la Curry 36."},
+ {t:"13:20",n:"Topographie des Terrors și Zidul",w:"Topography_of_Terror",f:"Muzeul e chiar pe locul fostelor sedii ale Gestapo și SS. Afară se păstrează unul dintre cele mai lungi segmente originale de Zid din centrul orașului.",k:"Obiectiv",big:1,q:"Topographie des Terrors, Niederkirchnerstraße 8, Berlin",ll:[52.5066,13.3837],go:"walking",d:"Intrarea e gratuită (deschis zilnic 10–20) și puteți intra cu bagajele mici. Expoziția despre Gestapo și SS e chiar pe locul fostelor lor sedii. Afară e un segment original din Zid, pe Niederkirchnerstraße. 45–60 min.",how:"~12 min pe jos de la hotel, spre nord."},
+ {t:"14:45",n:"KaDeWe și târgul de la Wittenbergplatz",w:"KaDeWe",f:"Deschis în 1907, KaDeWe („Kaufhaus des Westens”) e cel mai mare magazin universal din Europa continentală. Food hall-ul de la etajul 6 e cel mai cunoscut raion al lui.",k:"Shopping",big:1,q:"KaDeWe, Tauentzienstraße 21-24, Berlin",ll:[52.5015,13.3411],go:"transit",d:"Luni e deschis 10–20. La etajul 6 e celebrul food hall, iar în fața magazinului e târgul de la Wittenbergplatz. Atenție: tot ce cumpărați trebuie să încapă în bagajul de 40×30×20 cm.",how:"8 min pe jos până la Potsdamer Platz, apoi U2 până la Wittenbergplatz (~8 min)."},
+ {t:"18:30",n:"Aeroportul BER, Terminalul 2",w:"",f:"",k:"Zbor",q:BER.q,ll:BER.ll,go:"transit",d:"Zborul W4 3106 pleacă la 21:20 și ajunge în OTP la 00:30. Fiți la poartă cu cel puțin 30 de minute înainte.",how:"Plecare la 17:30: U2 de la Wittenbergplatz până la Potsdamer Platz, apoi FEX până la Flughafen BER (19 min). Din gara de sub T1, urmați indicatoarele spre T2."},
+ {t:"21:20",n:"Zbor spre București",w:"",f:"",k:"Zbor",q:BER.q,ll:BER.ll,go:"walking",d:"Drum bun acasă!"}
 ]}];
 
 const CHK=[
  {id:"reich",t:"Cupola Reichstag · dum 13 dec, ~10:30",s:"Gratuit. Pentru fiecare dintre voi trebuie numele și data nașterii. Faceți-o acum, locurile de weekend se termină repede.",u:"https://www.bundestag.de/besuch/kuppel-besuch-245686",l:"Rezervare Bundestag"},
  {id:"gend",t:"Gendarmerie · sâm 12 dec, 20:30, 4 pers.",s:"Behrenstr. 42 · tel. +49 30 76775270",u:"https://www.opentable.com/hauptstadtrestaurant-gendarmerie",l:"Rezervare OpenTable"},
  {id:"circ",t:"Circolo Popolare · dum 13 dec, 20:30, 4 pers.",s:"Restaurant nou în Kranzler Eck, pe Kudamm. Căutați Berlin pe site-ul Big Mamma.",u:"https://www.bigmammagroup.com",l:"Site Big Mamma"},
+ {id:"neues",t:"Bilete Neues Museum · dum 13 dec, ~13:15, 4 pers.",s:"14 € de persoană, cu interval de intrare. Biletele nu se pot anula.",u:"https://www.smb.museum/museen-einrichtungen/neues-museum/besuch-planen/preise-tickets/",l:"Bilete online"},
  {id:"tv",t:"Opțional: Turnul TV · dum 13 dec, ~15:30",s:"Doar dacă prognoza e senină. Biletele Fast View pornesc de la 20 €.",u:"https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere",l:"Bilete"},
  {id:"ci1",t:"Check-in online Wizz, dus",s:"Se deschide vineri, 11 dec, la 13:15. Fiecare își face check-in-ul pe rezervarea lui."},
  {id:"ci2",t:"Check-in online Wizz, întors",s:"Se deschide duminică, 13 dec, la 21:20."},
@@ -987,7 +1005,11 @@ const CHK=[
 const MYMAPS="";
 const $=s=>document.querySelector(s);
 const mins=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
-const ALL=[];D.forEach((d,di)=>d.stops.forEach((s,si)=>ALL.push(Object.assign({},s,{di,si,key:di+"-"+si,abs:di*1440+mins(s.t)}))));
+const ALL=[];
+function rebuild(){ALL.length=0;D.forEach((d,di)=>{d.stops.sort((a,b)=>mins(a.t)-mins(b.t));d.stops.forEach((s,si)=>ALL.push(Object.assign({},s,{di,si,key:di+"|"+s.t+"|"+s.n,abs:di*1440+mins(s.t)})))})}
+rebuild();
+const sameLL=(a,b)=>a&&b&&Math.abs(a[0]-b[0])<1e-5&&Math.abs(a[1]-b[1])<1e-5;
+const isH=s=>s.k==="Hotel"||sameLL(s.ll,HOTEL.ll);
 const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let VIS=store.get("bvis",{});
 const isVis=s=>!!VIS[s.key];
@@ -1030,15 +1052,17 @@ function renderAcum(){
   }
   const s=ALL[focus],d=D[s.di],prev=ALL[focus-1],v=isVis(s);
   let leg="";
-  if(prev&&prev.di===s.di&&prev.ll!==s.ll){const k=hav(prev.ll,s.ll);if(k>0.05&&k<15)leg=`<p class="note">De la oprirea anterioară: ${fmtKm(k)}${s.go==="walking"?` · ~${walkMin(k)} min pe jos`:""}</p>`}
+  if(prev&&prev.di===s.di&&!sameLL(prev.ll,s.ll)){const k=hav(prev.ll,s.ll);if(k>0.05&&k<15)leg=`<p class="note">De la oprirea anterioară: ${fmtKm(k)}${s.go==="walking"?` · ~${walkMin(k)} min pe jos`:""}</p>`}
   const live=me?(hav(me,s.ll)>50?`<p class="note">Când ajungeți în Berlin, aici apare distanța live până la oprire.</p>`:`<p class="note">Ești la <strong>${fmtKm(hav(me,s.ll))}</strong> de aici.</p>`):`<p class="note">Poziția ta și distanța live le vezi în Google Maps, la <strong>Navighează</strong>.</p>`;
   $("#v-acum").innerHTML=head+`
   <article class="sign">
     <div class="bar" style="background:${d.hex}"><span class="badge">${d.line}</span>${d.dn}, ${d.dl}</div>
+    ${ph(s,"big")}
     <div class="body">
       <div class="when">${s.t} · ${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div>
       <h2>${s.n}</h2>
       <p>${s.d}</p>
+      ${facts(s,true)}
       ${s.how?`<div class="how"><b>Cum ajungeți</b>${s.how}</div>`:""}
       ${leg}
       <div class="btns"><a class="btn pri" href="${nav(s)}" target="_blank" rel="noopener">${PIN} Navighează</a><button class="btn ${v?"okb":""}" type="button" id="fVis">${TICK} ${v?"Vizitat":"Am fost aici"}</button></div>
@@ -1049,6 +1073,7 @@ function renderAcum(){
   $("#fPrev").onclick=()=>{manual=true;focus=Math.max(0,focus-1);renderAcum()};
   $("#fNext").onclick=()=>{manual=true;focus=Math.min(ALL.length-1,focus+1);renderAcum()};
   $("#fNow").onclick=()=>{manual=false;focus=null;renderAcum()};
+  hydrate($("#v-acum"));
   $("#fVis").onclick=()=>{const was=isVis(s);setVis(s,!was);if(!was){manual=false;focus=null}renderAcum()};
 }
 
@@ -1066,9 +1091,10 @@ function renderProgram(){
   $("#pprog").textContent=`${done} din ${ss.length} opriri bifate`;
   $("#tl").innerHTML=ss.map(s=>`<li class="${s.big?"big":""} ${isVis(s)?"vis":""} ${nx&&nx.key===s.key?"next":""}" style="--c:${d.hex}">
       <div class="t">${s.t}</div><div class="rail"><span class="dot"></span></div>
-      <div class="c"><div class="k">${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div><h3>${s.n}</h3><p>${s.d}</p>
+      <div class="c">${ph(s)}<div class="k">${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div><h3>${s.n}</h3><p>${s.d}</p>${facts(s,false)}
       ${s.how?`<div class="how"><b>Cum ajungeți</b>${s.how}</div>`:""}
       <div class="btns"><a class="btn" href="${nav(s)}" target="_blank" rel="noopener">${PIN} Navighează</a><label class="vchk ${isVis(s)?"on":""}"><input type="checkbox" data-k="${s.key}" ${isVis(s)?"checked":""}>Am fost</label></div></div></li>`).join("");
+  hydrate($("#tl"));
   $("#tl").querySelectorAll("input[data-k]").forEach(i=>i.onchange=()=>{setVis(ALL.find(s=>s.key===i.dataset.k),i.checked);renderProgram()});
 }
 
@@ -1078,7 +1104,7 @@ function remainingRoute(di){
   if(!rem.length)return null;
   if(rem[0].go==="transit")return {mode:"transit",seg:[rem[0]],more:rem.length-1};
   const seg=[rem[0]];
-  for(let i=1;i<rem.length&&seg.length<4;i++){if(rem[i].go==="transit"||rem[i].ll===seg[seg.length-1].ll)break;seg.push(rem[i])}
+  for(let i=1;i<rem.length&&seg.length<4;i++){if(rem[i].go==="transit"||sameLL(rem[i].ll,seg[seg.length-1].ll))break;seg.push(rem[i])}
   return {mode:"walking",seg,more:rem.length-seg.length};
 }
 function routeUrl(r){
@@ -1090,7 +1116,7 @@ const HOSTED="https://thebratu.github.io/berlin/";
 let LM=null,LG=null,meMk=null,meAcc=null,mday=null,msel=null,tileBad=false,fitted=-1,locAsked=false,locErr="";
 const LOCSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>';
 const FITSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-function mapStops(di){return dayStops(di).filter(s=>s.ll[1]<13.47)}
+function mapStops(di){return dayStops(di).filter(s=>s.ll[1]<13.47&&!s.noll)}
 function nextInDay(di){const ss=mapStops(di);const n=ALL[autoNext()];if(n&&n.di===di&&n.ll[1]<13.47)return n;return ss.find(s=>!isVis(s))||ss[ss.length-1]}
 function initMap(){
   if(LM||!window.L)return;
@@ -1127,15 +1153,15 @@ function drawMap(){
   const d=D[mday],ss=mapStops(mday),nx=nextInDay(mday);
   placeMe();
   LG.clearLayers();
-  for(let i=1;i<ss.length;i++){if(ss[i].ll===ss[i-1].ll)continue;
+  for(let i=1;i<ss.length;i++){if(sameLL(ss[i].ll,ss[i-1].ll))continue;
     const done=isVis(ss[i])&&isVis(ss[i-1]);
     L.polyline([ss[i-1].ll,ss[i].ll],{color:done?"#9aa0a6":d.hex,weight:5,opacity:.8,dashArray:ss[i].go==="transit"?"2 10":null,lineCap:"round"}).addTo(LG)}
   const seen=new Map();
   ss.forEach(s=>{const k=s.ll.join();if(!seen.has(k))seen.set(k,[]);seen.get(k).push(s)});
   seen.forEach(group=>{
-    const s=group.find(x=>!isVis(x))||group[0],isH=s.ll===HOTEL.ll,num=dayStops(mday).indexOf(s)+1;
-    const cls=["mk",isH?"h":"",group.every(isVis)?"v":"",nx&&group.includes(nx)?"nx":"",msel&&group.some(x=>x.key===msel)?"sel":""].join(" ");
-    const icon=L.divIcon({className:"",html:`<div class="${cls}" style="--c:${d.hex}">${isH?"H":group.every(isVis)?"✓":num}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+    const s=group.find(x=>!isVis(x))||group[0],hh=isH(s),num=dayStops(mday).indexOf(s)+1;
+    const cls=["mk",hh?"h":"",group.every(isVis)?"v":"",nx&&group.includes(nx)?"nx":"",msel&&group.some(x=>x.key===msel)?"sel":""].join(" ");
+    const icon=L.divIcon({className:"",html:`<div class="${cls}" style="--c:${d.hex}">${hh?"H":group.every(isVis)?"✓":num}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
     L.marker(s.ll,{icon,keyboard:true,title:s.n}).on("click",e=>{L.DomEvent.stopPropagation(e);msel=(group.find(x=>!isVis(x))||group[0]).key;drawMap()}).addTo(LG);
   });
   renderSheet();
@@ -1150,10 +1176,11 @@ function renderSheet(){
   else dist=" · poziția ta: apasă butonul de localizare";
   const r=remainingRoute(mday);
   $("#sheet").innerHTML=`<div class="row1"><button class="step" type="button" id="sPrev" aria-label="Oprirea anterioară" ${i<=0?"disabled":""}>‹</button>
-    <span class="n" style="background:${v?"#9aa0a6":s.ll===HOTEL.ll?"#111":d.hex}">${s.ll===HOTEL.ll?"H":i+1}</span><h3>${s.n}</h3>
+    <span class="n" style="background:${v?"#9aa0a6":isH(s)?"#111":d.hex}">${isH(s)?"H":i+1}</span><h3>${s.n}</h3>${ph(s,"sm")}
     <button class="step" type="button" id="sNext" aria-label="Oprirea următoare" ${i>=ss.length-1?"disabled":""}>›</button></div>
     <p class="meta">${isNext?"<b>Următoarea oprire</b> · ":""}${s.t} · ${s.k}${v?" · vizitat":""}${dist}</p>
     <div class="btns"><a class="btn pri" href="${nav(s)}" target="_blank" rel="noopener">${PIN} Navighează</a><button class="btn ${v?"okb":""}" type="button" id="sVis">${TICK} ${v?"Vizitat":"Am fost"}</button>${r&&r.seg.length>1?`<a class="btn" href="${routeUrl(r)}" target="_blank" rel="noopener">Traseul rămas</a>`:""}</div>`;
+  hydrate($("#sheet"));
   $("#sPrev").onclick=()=>{msel=ss[Math.max(0,i-1)].key;drawMap();LM.panTo(ALL.find(x=>x.key===msel).ll)};
   $("#sNext").onclick=()=>{msel=ss[Math.min(ss.length-1,i+1)].key;drawMap();LM.panTo(ALL.find(x=>x.key===msel).ll)};
   $("#sVis").onclick=()=>{const was=isVis(s);setVis(s,!was);if(!was)msel=null;drawMap()};
@@ -1184,23 +1211,87 @@ function startGeo(user){
 }
 
 function renderChk(){
+  renderSrc();
   const st=store.get("bchk",{});
   $("#chk").innerHTML=CHK.map(c=>`<li><label class="${st[c.id]?"done":""}"><input type="checkbox" data-id="${c.id}" ${st[c.id]?"checked":""}><span><b>${c.t}</b><small>${c.s}</small>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${c.l} →</a>`:""}</span></label></li>`).join("");
   $("#chk").querySelectorAll("input").forEach(i=>i.onchange=()=>{const s=store.get("bchk",{});s[i.dataset.id]=i.checked;store.set("bchk",s);renderChk()});
 }
 
+// ---------- Program din Google Sheet (CSV publicat) + fotografii Wikipedia ----------
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vRDD5zhBPOrez3DWGbGkxk3Z3wuu3TR7k-_uH2dHD0xBZeHlpRMj_6B0CZ2ZdOq7oheAnJ_yz7QLqL3/pub?output=csv";
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const yes=s=>/^(da|yes|y|x|1|true|adevarat)$/.test(norm(s));
+function dayIdx(v){const s=norm(v);if(/^(sam|12|sat)/.test(s))return 0;if(/^(dum|13|sun)/.test(s))return 1;if(/^(lun|14|mon)/.test(s))return 2;return -1}
+function parseTime(v){const m=String(v||"").match(/(\d{1,2})[:.](\d{2})/);return m?m[1].padStart(2,"0")+":"+m[2]:null}
+function parseLL(v){const s=String(v||"");let m=s.match(/-?\d+\.\d+/g);if(m&&m.length>=2)return[+m[0],+m[1]];m=s.match(/-?\d+,\d+/g);if(m&&m.length>=2)return[+m[0].replace(",","."),+m[1].replace(",",".")];return null}
+const GEO=store.get("bgeo",{});
+function sheetToDays(rows){
+  if(rows.length<2)return null;
+  const hd=rows[0].map(x=>norm(x).replace(/[^a-z]/g,"")),col=n=>hd.findIndex(x=>x.startsWith(n));
+  const C={zi:col("zi"),ora:col("ora"),nume:col("nume"),tip:col("tip"),adr:col("adres"),ll:col("coord"),tr:col("transport"),res:col("rezerv"),imp:col("important"),d:col("descr"),how:col("cum"),f:col("detal"),w:col("wiki")};
+  if(C.zi<0||C.ora<0||C.nume<0)return null;
+  const g=(r,k)=>C[k]>=0?String(r[C[k]]||"").trim():"",days=[[],[],[]];
+  rows.slice(1).forEach(r=>{const di=dayIdx(g(r,"zi")),t=parseTime(g(r,"ora")),n=g(r,"nume");if(di<0||!t||!n)return;
+    const q=g(r,"adr")||(n+", Berlin");
+    days[di].push({t,n:esc(n),k:esc(g(r,"tip")||"Obiectiv"),q,ll:parseLL(g(r,"ll"))||GEO[q]||null,
+      go:/transport|metrou|tren|autobuz|s-?bahn|u-?bahn|transit/.test(norm(g(r,"tr")))?"transit":"walking",
+      res:yes(g(r,"res"))?1:0,big:yes(g(r,"imp"))?1:0,d:esc(g(r,"d")),how:esc(g(r,"how")),f:esc(g(r,"f")),
+      w:esc(g(r,"w").replace(/^https?:\/\/[^/]+\/wiki\//,"").replace(/ /g,"_"))})});
+  return days.some(x=>x.length)?days:null}
+async function geocodeMissing(days){let changed=false;
+  for(const list of days)for(const s of list){if(s.ll)continue;if(GEO[s.q]){s.ll=GEO[s.q];continue}
+    try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(s.q));const j=await r.json();
+      if(j&&j[0]){s.ll=[+j[0].lat,+j[0].lon];GEO[s.q]=s.ll;changed=true}}catch(e){}
+    await new Promise(r=>setTimeout(r,1100))}
+  if(changed)store.set("bgeo",GEO);
+  for(const list of days)for(const s of list)if(!s.ll){s.ll=[52.5163,13.3777];s.noll=1}
+  return days}
+let SRC={from:"app",at:null};
+function applyDays(days,from,at){D.forEach((d,i)=>{d.stops=days[i]||[]});rebuild();SRC={from,at};manual=false;focus=null;route(true)}
+async function loadSheet(){
+  const cached=store.get("bsheet",null);
+  if(cached&&cached.days&&cached.src===SHEET_CSV)try{applyDays(cached.days,"sheet",cached.at)}catch(e){}
+  if(!SHEET_CSV)return;
+  try{const r=await fetch(SHEET_CSV+(SHEET_CSV.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+    let days=sheetToDays(parseCSV(await r.text()));if(!days)return;
+    days=await geocodeMissing(days);const at=new Date().toISOString();
+    store.set("bsheet",{days,at,src:SHEET_CSV});applyDays(days,"sheet",at)}catch(e){}
+}
+function renderSrc(){const el=$("#srcnote");if(!el)return;
+  if(SRC.from==="sheet"&&SRC.at){const t=new Date(SRC.at);el.textContent="Programul vine din tabelul Google Sheet. Ultima actualizare pe acest telefon: "+t.toLocaleString("ro-RO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"."}
+  else el.textContent=SHEET_CSV?"Programul se încarcă din tabelul Google Sheet la deschidere. Până atunci vedeți varianta inclusă în aplicație.":"Programul inclus în aplicație."}
+const WIKI=store.get("bwiki",{});
+async function wiki(title){if(!title)return null;if(WIKI[title]!==undefined)return WIKI[title];
+  try{const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title));if(!r.ok){if(r.status===404){WIKI[title]=null;store.set("bwiki",WIKI)}return null}
+    const j=await r.json(),t=j.thumbnail&&j.thumbnail.source,o=j.originalimage;
+    WIKI[title]=t?{src:t,big:o&&o.width>900?t.replace(/\/\d+px-/,"/900px-"):(o?o.source:t),page:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||""}:null;
+    store.set("bwiki",WIKI);return WIKI[title]}catch(e){return null}}
+function hydrate(root){(root||document).querySelectorAll(".ph[data-w]:not([data-done])").forEach(async el=>{el.dataset.done="1";
+  const w=await wiki(el.dataset.w);if(!w){el.remove();return}
+  const big=el.classList.contains("big"),img=new Image();img.alt="";img.decoding="async";img.src=big?w.big:w.src;
+  img.onload=()=>el.classList.add("ok");img.onerror=()=>{if(img.src!==w.src)img.src=w.src;else el.remove()};el.appendChild(img);
+  if(big&&/^https:\/\//.test(w.page)){const a=document.createElement("a");a.href=w.page;a.target="_blank";a.rel="noopener";a.className="cred";a.textContent="Foto: Wikipedia";el.appendChild(a)}})}
+const ph=(s,cls)=>s.w?`<div class="ph ${cls||""}" data-w="${s.w}"></div>`:"";
+const facts=(s,open)=>s.f?`<details class="facts"${open?" open":""}><summary>Știați că…</summary><p>${s.f}</p></details>`:"";
+
 const VIEWS=["acum","program","harta","info"];
-function route(){
+function route(keep){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"acum";
   document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));
   const isMap=v==="harta";$("main").hidden=isMap;$("#mapview").hidden=!isMap;$("#scroller").classList.toggle("full",isMap);
   document.querySelectorAll(".tab").forEach(t=>{t.classList.toggle("on",t.dataset.t===v);if(t.dataset.t===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
   ({acum:renderAcum,program:renderProgram,harta:renderMap,info:renderChk})[v]();
-  $("#scroller").scrollTop=0;
+  if(!keep)$("#scroller").scrollTop=0;
 }
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const b=e.target.closest("#toProg");if(b){location.hash="program"}});
-renderClock();route();
+renderClock();route();loadSheet();
 setInterval(()=>{renderClock();if((location.hash.slice(1)||"acum")==="acum"&&!manual){focus=null;renderAcum()}},60000);
 startGeo(false);
 }
