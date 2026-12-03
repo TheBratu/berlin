@@ -799,7 +799,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mwarn a{font-weight:700}
 .sheet{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:500;background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px 14px;box-shadow:0 2px 14px rgba(0,0,0,.3);max-width:560px;margin:0 auto}
 .sheet .row1{display:flex;align-items:center;gap:10px}
-.sheet .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font:700 15px "Barlow Condensed",sans-serif}
+.sheet .n{flex:none;border:2px solid #fff;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font:700 15px "Barlow Condensed",sans-serif}
 .sheet h3{font-size:22px;flex:1}
 .sheet .meta{font-size:14px;color:var(--mut);margin:4px 0 0}
 .sheet .meta b{color:var(--ink)}
@@ -1014,7 +1014,7 @@ function renderAcum(){
   const s=ALL[focus],d=D[s.di],prev=ALL[focus-1],v=isVis(s);
   let leg="";
   if(prev&&prev.di===s.di&&prev.ll!==s.ll){const k=hav(prev.ll,s.ll);if(k>0.05&&k<15)leg=`<p class="note">De la oprirea anterioară: ${fmtKm(k)}${s.go==="walking"?` · ~${walkMin(k)} min pe jos`:""}</p>`}
-  const live=me?`<p class="note">Ești la <strong>${fmtKm(hav(me,s.ll))}</strong> de aici.</p>`:`<p class="note">Poziția ta și distanța live le vezi în Google Maps, la <strong>Navighează</strong>.</p>`;
+  const live=me?(hav(me,s.ll)>50?`<p class="note">Când ajungeți în Berlin, aici apare distanța live până la oprire.</p>`:`<p class="note">Ești la <strong>${fmtKm(hav(me,s.ll))}</strong> de aici.</p>`):`<p class="note">Poziția ta și distanța live le vezi în Google Maps, la <strong>Navighează</strong>.</p>`;
   $("#v-acum").innerHTML=head+`
   <article class="sign">
     <div class="bar" style="background:${d.hex}"><span class="badge">${d.line}</span>${d.dn}, ${d.dl}</div>
@@ -1069,7 +1069,7 @@ function routeUrl(r){
   return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(last.q)+(wp?"&waypoints="+encodeURIComponent(wp):"")+"&travelmode="+r.mode;
 }
 // ---------- Hartă: real map (Leaflet + CARTO tiles), your GPS dot, visited / next stops ----------
-const HOSTED="";
+const HOSTED="https://thebratu.github.io/berlin/";
 let LM=null,LG=null,meMk=null,meAcc=null,mday=null,msel=null,tileBad=false,fitted=-1,locAsked=false,locErr="";
 const LOCSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>';
 const FITSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
@@ -1079,11 +1079,12 @@ function initMap(){
   if(LM||!window.L)return;
   $("#mLoc").innerHTML=LOCSVG;$("#mFit").innerHTML=FITSVG;
   LM=L.map("lmap",{zoomControl:false,attributionControl:true,tap:true}).setView([52.51,13.385],13);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'})
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
     .on("tileerror",()=>{if(!tileBad){tileBad=true;warn()}}).addTo(LM);
   LG=L.layerGroup().addTo(LM);
+  try{mapRO=new ResizeObserver(()=>{if(LM&&!$("#mapview").hidden){LM.invalidateSize();ensureFit()}});mapRO.observe($("#lmap"))}catch(e){}
   LM.on("click",()=>{msel=null;drawMap()});
-  $("#mLoc").onclick=()=>{if(me){LM.flyTo(me,16)}else{locAsked=true;startGeo(true)}};
+  $("#mLoc").onclick=()=>{if(me){if(hav(me,[52.51,13.39])>50){locErr="Ești în afara Berlinului: punctul tău apare pe hartă când ajungeți acolo.";locAsked=true;warn()}else LM.flyTo(me,16)}else{locAsked=true;startGeo(true)}};
   $("#mFit").onclick=()=>fitDay();
 }
 function warn(){
@@ -1092,10 +1093,16 @@ function warn(){
   if(locErr&&locAsked)parts.push(locErr);
   w.hidden=!parts.length;w.innerHTML=parts.join("<br>");
 }
+function ensureFit(tries){
+  tries=tries||0;const r=$("#lmap").getBoundingClientRect();
+  if(r.width>80&&r.height>200){LM.invalidateSize();if(fitted!==mday){fitted=mday;fitDay()}}
+  else if(tries<40)setTimeout(()=>ensureFit(tries+1),100);
+}
+let mapRO=null;
 function fitDay(){const ss=mapStops(mday);const b=L.latLngBounds(ss.map(s=>s.ll));if(me&&b.pad(0.5).contains(me))b.extend(me);LM.fitBounds(b,{padding:[50,50],paddingBottomRight:[20,190],maxZoom:16})}
 function placeMe(acc){
   if(!me||!LM)return;
-  if(!meMk){meMk=L.marker(me,{icon:L.divIcon({className:"",html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(LM);meAcc=L.circle(me,{radius:acc||30,color:"#1a73e8",weight:1,fillOpacity:.08,interactive:false}).addTo(LM);if(locAsked)LM.flyTo(me,16)}
+  if(!meMk){meMk=L.marker(me,{icon:L.divIcon({className:"",html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(LM);meAcc=L.circle(me,{radius:acc||30,color:"#1a73e8",weight:1,fillOpacity:.08,interactive:false}).addTo(LM);if(locAsked&&hav(me,[52.51,13.39])<50)LM.flyTo(me,16)}
   else{meMk.setLatLng(me);if(acc)meAcc.setLatLng(me).setRadius(acc)}
   $("#mLoc").classList.add("on");
 }
@@ -1122,7 +1129,7 @@ function renderSheet(){
   if(!s){$("#sheet").innerHTML="";return}
   const i=ss.indexOf(s),v=isVis(s),isNext=nextInDay(mday)===s;
   let dist="";
-  if(me){const k=hav(me,s.ll);dist=` · <b>${fmtKm(k)}</b> de tine${k<5?` (~${walkMin(k)} min pe jos)`:""}`}
+  if(me){const k=hav(me,s.ll);dist=k>50?` · ești la ${Math.round(k)} km de Berlin`:` · <b>${fmtKm(k)}</b> de tine${k<5?` (~${walkMin(k)} min pe jos)`:""}`}
   else dist=" · poziția ta: apasă butonul de localizare";
   const r=remainingRoute(mday);
   $("#sheet").innerHTML=`<div class="row1"><button class="step" type="button" id="sPrev" aria-label="Oprirea anterioară" ${i<=0?"disabled":""}>‹</button>
@@ -1140,7 +1147,7 @@ function renderMap(){
   if(mday===null)mday=defaultDay();
   $("#mchips").innerHTML=D.map((d,i)=>`<button type="button" data-i="${i}" class="${i===mday?"on":""}" style="${i===mday?"background:"+d.hex:""}">${d.dn}</button>`).join("");
   $("#mchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{mday=+b.dataset.i;msel=null;drawMap();fitDay();renderMapChips()});
-  setTimeout(()=>{LM.invalidateSize();if(fitted!==mday){fitted=mday;fitDay()}},0);
+  ensureFit();
   drawMap();warn();startGeo(false);
 }
 function renderMapChips(){$("#mchips").querySelectorAll("button").forEach(b=>{const i=+b.dataset.i,on=i===mday;b.classList.toggle("on",on);b.style.background=on?D[i].hex:""})}
