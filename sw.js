@@ -1,6 +1,6 @@
 // Berlin 12–14 dec: offline cache
-const V="berlin-v1";
-const CORE=["./","index.html","icon.png","berlin.ics"];
+const V="berlin-v2";
+const CORE=["./","index.html","icon.png","berlin.ics","fonts/fira-sans-condensed-latin-700-normal.woff2","fonts/fira-sans-condensed-latin-ext-700-normal.woff2","fonts/fira-sans-latin-400-normal.woff2","fonts/fira-sans-latin-500-normal.woff2","fonts/fira-sans-latin-600-normal.woff2","fonts/fira-sans-latin-ext-400-normal.woff2","fonts/fira-sans-latin-ext-500-normal.woff2","fonts/fira-sans-latin-ext-600-normal.woff2"];
 const CACHE_FIRST=/^https:\/\/(upload\.wikimedia\.org|tile\.openstreetmap\.org|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
