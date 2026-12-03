@@ -34,11 +34,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100vh;height:100dvh}
+body{margin:0;background:var(--y);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100vh;height:100dvh}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 a{color:inherit}
 html{background:var(--y)}
-.head{flex:none;background:var(--y);color:var(--yink);z-index:5;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.head{flex:none;position:sticky;top:0;background:var(--y);color:var(--yink);z-index:5;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px) 12px;max-width:760px;margin:0 auto}
 .top h1{font-size:26px}
 .clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;white-space:nowrap}
