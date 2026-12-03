@@ -856,6 +856,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .wxs{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;color:var(--ink)}
 .wxs .wxi{width:24px;height:24px}
 .prog .wxs{margin-top:6px;color:var(--mut)}
+
+.food{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:14px;color:var(--mut)}
+.food svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--ink)}
+.food b{color:var(--ink);font-weight:600}
+.food a{color:var(--ink);font-weight:600}
+.tl .food{clear:right}
+.gc{margin-top:8px}.gc summary{font-weight:600;cursor:pointer;min-height:36px}
+.gcal{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.gcal a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none}
+.gcal span{display:block;font-weight:600}.gcal small{color:var(--mut)}
+.de{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.de li{display:grid;gap:1px}.de b{font-size:16px}.de i{color:var(--mut);font-size:14px}.de span{font-size:15px}
 @keyframes sh{from{background-position:200% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.ph{animation:none}}
 
@@ -884,6 +896,33 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <h2>De rezervat și de făcut</h2>
   <p class="note">Bifele se salvează doar pe telefonul pe care le faceți.</p>
   <ul class="chk" id="chk"></ul>
+
+  <h2>Alerte în calendar</h2>
+  <div class="box">
+    <p>Adaugă în calendarul telefonului evenimentele importante: zborurile, check-in-ul online la Wizz, hotelul, rezervările și plecarea spre aeroport. Fiecare are alertă înainte, iar alertele vin de la calendar, deci merg și fără internet.</p>
+    <div class="btns"><a class="btn pri" href="berlin.ics">Adaugă toate în calendar</a></div>
+    <p class="note">Pe iPhone, deschide pagina în Safari și apasă „Adaugă tot”. Pe telefoanele Samsung se importă în Calendarul Samsung. Dacă folosești Google Calendar pe Android, adaugă-le unul câte unul:</p>
+    <details class="gc"><summary>Adaugă în Google Calendar, pe rând</summary><ul class="gcal" id="gcal"></ul></details>
+  </div>
+
+  <h2>Mini-ghid de germană</h2>
+  <div class="box">
+    <ul class="de">
+      <li><b>Zwei Glühwein, bitte.</b><i>țvai glü-vain, bi-te</i><span>Două vinuri fierte, vă rog.</span></li>
+      <li><b>Mit Schuss, bitte.</b><i>mit șus, bi-te</i><span>Cu un shot (rom sau amaretto) în vinul fiert.</span></li>
+      <li><b>Ich möchte die Tasse zurückgeben.</b><i>ih möh-te di ta-se țu-rük-ghe-ben</i><span>Vreau să returnez cana (și să primesc garanția).</span></li>
+      <li><b>Einen Tisch für vier, bitte.</b><i>ai-nen tiș für fir, bi-te</i><span>O masă pentru patru, vă rog.</span></li>
+      <li><b>Wir haben reserviert, auf den Namen Bratu.</b><i>vir ha-ben re-zer-virt, auf den na-men Bratu</i><span>Avem rezervare pe numele Bratu.</span></li>
+      <li><b>Kann ich mit Karte zahlen?</b><i>kan ih mit kar-te ța-len</i><span>Pot plăti cu cardul?</span></li>
+      <li><b>Die Rechnung, bitte.</b><i>di reh-nung, bi-te</i><span>Nota, vă rog.</span></li>
+      <li><b>Zusammen oder getrennt?</b><i>țu-za-men o-der ghe-trent</i><span>Ospătarul întreabă: împreună sau separat? Răspundeți „Zusammen” sau „Getrennt”.</span></li>
+      <li><b>Stimmt so.</b><i>știmt zo</i><span>E bine așa, păstrați restul. Bacșișul se dă rotunjind suma, cam 5–10%.</span></li>
+      <li><b>Eine Currywurst mit Pommes, bitte.</b><i>ai-ne kö-ri-vurst mit po-mes, bi-te</i><span>Un currywurst cu cartofi prăjiți, vă rog.</span></li>
+      <li><b>Wo ist die Toilette?</b><i>vo ist di toa-le-te</i><span>Unde e toaleta?</span></li>
+      <li><b>Entschuldigung!</b><i>ent-șul-di-gung</i><span>Scuzați-mă!</span></li>
+      <li><b>Danke schön!</b><i>dan-ke șön</i><span>Mulțumesc frumos!</span></li>
+    </ul>
+  </div>
 
   <h2>Transport, fără WelcomeCard</h2>
   <div class="box">
@@ -1078,6 +1117,7 @@ function renderAcum(){
       <p>${s.d}</p>
       ${stopWx(s)}
       ${facts(s,true)}
+      ${food(s)}
       ${s.how?`<div class="how"><b>Cum ajungeți</b>${s.how}</div>`:""}
       ${leg}
       <div class="btns"><a class="btn pri" href="${nav(s)}" target="_blank" rel="noopener">${PIN} Navighează</a><button class="btn ${v?"okb":""}" type="button" id="fVis">${TICK} ${v?"Vizitat":"Am fost aici"}</button></div>
@@ -1106,7 +1146,7 @@ function renderProgram(){
   $("#pprog").innerHTML=`${done} din ${ss.length} opriri bifate${dayWxLine(day)}`;
   $("#tl").innerHTML=ss.map(s=>`<li class="${s.big?"big":""} ${isVis(s)?"vis":""} ${nx&&nx.key===s.key?"next":""}" style="--c:${d.hex}">
       <div class="t">${s.t}</div><div class="rail"><span class="dot"></span></div>
-      <div class="c">${ph(s)}<div class="k">${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div><h3>${s.n}</h3><p>${s.d}</p>${facts(s,false)}
+      <div class="c">${ph(s)}<div class="k">${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div><h3>${s.n}</h3><p>${s.d}</p>${facts(s,false)}${food(s)}
       ${s.how?`<div class="how"><b>Cum ajungeți</b>${s.how}</div>`:""}
       <div class="btns"><a class="btn" href="${nav(s)}" target="_blank" rel="noopener">${PIN} Navighează</a><label class="vchk ${isVis(s)?"on":""}"><input type="checkbox" data-k="${s.key}" ${isVis(s)?"checked":""}>Am fost</label></div></div></li>`).join("");
   hydrate($("#tl"));
@@ -1226,7 +1266,7 @@ function startGeo(user){
 }
 
 function renderChk(){
-  renderSrc();
+  renderSrc();renderCal();
   const st=store.get("bchk",{});
   $("#chk").innerHTML=CHK.map(c=>`<li><label class="${st[c.id]?"done":""}"><input type="checkbox" data-id="${c.id}" ${st[c.id]?"checked":""}><span><b>${c.t}</b><small>${c.s}</small>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${c.l} →</a>`:""}</span></label></li>`).join("");
   $("#chk").querySelectorAll("input").forEach(i=>i.onchange=()=>{const s=store.get("bchk",{});s[i.dataset.id]=i.checked;store.set("bchk",s);renderChk()});
@@ -1249,7 +1289,7 @@ const GEO=store.get("bgeo",{});
 function sheetToDays(rows){
   if(rows.length<2)return null;
   const hd=rows[0].map(x=>norm(x).replace(/[^a-z]/g,"")),col=n=>hd.findIndex(x=>x.startsWith(n));
-  const C={zi:col("zi"),ora:col("ora"),nume:col("nume"),tip:col("tip"),adr:col("adres"),ll:col("coord"),tr:col("transport"),res:col("rezerv"),imp:col("important"),d:col("descr"),how:col("cum"),f:col("detal"),w:col("wiki")};
+  const C={zi:col("zi"),ora:col("ora"),nume:col("nume"),tip:col("tip"),adr:col("adres"),ll:col("coord"),tr:col("transport"),res:col("rezerv"),imp:col("important"),d:col("descr"),how:col("cum"),f:col("detal"),w:col("wiki"),m:col("mancare")};
   if(C.zi<0||C.ora<0||C.nume<0)return null;
   const g=(r,k)=>C[k]>=0?String(r[C[k]]||"").trim():"",days=[[],[],[]];
   rows.slice(1).forEach(r=>{const di=dayIdx(g(r,"zi")),t=parseTime(g(r,"ora")),n=g(r,"nume");if(di<0||!t||!n)return;
@@ -1257,7 +1297,7 @@ function sheetToDays(rows){
     days[di].push({t,n:esc(n),k:esc(g(r,"tip")||"Obiectiv"),q,ll:parseLL(g(r,"ll"))||GEO[q]||null,
       go:/transport|metrou|tren|autobuz|s-?bahn|u-?bahn|transit/.test(norm(g(r,"tr")))?"transit":"walking",
       res:yes(g(r,"res"))?1:0,big:yes(g(r,"imp"))?1:0,d:esc(g(r,"d")),how:esc(g(r,"how")),f:esc(g(r,"f")),
-      w:esc(g(r,"w").replace(/^https?:\/\/[^/]+\/wiki\//,"").replace(/ /g,"_"))})});
+      m:g(r,"m"),w:esc(g(r,"w").replace(/^https?:\/\/[^/]+\/wiki\//,"").replace(/ /g,"_"))})});
   return days.some(x=>x.length)?days:null}
 async function geocodeMissing(days){let changed=false;
   for(const list of days)for(const s of list){if(s.ll)continue;if(GEO[s.q]){s.ll=GEO[s.q];continue}
@@ -1328,6 +1368,25 @@ async function loadWx(force){
     const v=location.hash.slice(1)||"acum";if(v==="acum"&&!manual)renderAcum();else if(v==="acum"){const el=$("#wxbox");if(el)el.innerHTML=wxBlock()}if(v==="program")renderProgram()}catch(e){}
 }
 
+
+// ---------- Calendar, mâncare, offline ----------
+const GCAL=[{"t": "Check-in online Wizz – dus (W4 3109)", "s": "20261211T111500Z", "e": "20261211T113000Z", "loc": "", "d": "Check-in-ul online, gratuit, se deschide acum (cu 24 de ore înainte). Fiecare îl face pe rezervarea lui, pe wizzair.com sau în aplicația Wizz."}, {"t": "Zbor W4 3109 București → Berlin", "s": "20261212T111500Z", "e": "20261212T133500Z", "loc": "Aeroportul Henri Coandă (OTP), București", "d": "Pleacă la 13:15 din OTP și aterizează la 14:35 la BER, Terminalul 2. Doar bagaj de mână 40×30×20 cm. Fiți la poartă cu cel puțin 30 de minute înainte."}, {"t": "Check-in la The Posthouse Berlin", "s": "20261212T144500Z", "e": "20261212T151500Z", "loc": "The Posthouse Berlin, Hallesche Straße 10, 10963 Berlin", "d": "Check-in de la 14:00, mic-dejun inclus. De la Potsdamer Platz: ~15 min pe jos sau S-Bahn până la Anhalter Bahnhof."}, {"t": "Cină la Gendarmerie (rezervare 4 pers.)", "s": "20261212T193000Z", "e": "20261212T213000Z", "loc": "Hauptstadtrestaurant Gendarmerie, Behrenstraße 42, 10117 Berlin", "d": "La 2 minute de târgul de la Gendarmenmarkt. Tel. +49 30 76775270."}, {"t": "Cupola Reichstag (rezervare)", "s": "20261213T093000Z", "e": "20261213T103000Z", "loc": "Reichstagsgebäude, Platz der Republik 1, 11011 Berlin", "d": "Veniți cu 15 minute înainte, cu buletinul sau pașaportul. De la hotel: S-Bahn Anhalter Bahnhof → Brandenburger Tor (2 stații), apoi 5 min pe jos. Cumpărați biletul de grup 24h AB."}, {"t": "Neues Museum – bustul Nefertiti (bilete)", "s": "20261213T121500Z", "e": "20261213T134500Z", "loc": "Neues Museum, Bodestraße 1-3, 10178 Berlin", "d": "Intrarea prin James-Simon-Galerie, pe Bodestraße. Intrați în intervalul de 15 minute de pe bilet."}, {"t": "Cină la Circolo Popolare (rezervare 4 pers.)", "s": "20261213T193000Z", "e": "20261213T213000Z", "loc": "Circolo Popolare, Kranzler Eck, Kurfürstendamm, Berlin", "d": "Pe Kudamm, lângă Gedächtniskirche. De la Charlottenburg: autobuzul M45 până la Zoologischer Garten."}, {"t": "Check-in online Wizz – întors (W4 3106)", "s": "20261213T202000Z", "e": "20261213T203500Z", "loc": "", "d": "Check-in-ul online pentru zborul de întoarcere se deschide acum. Fiecare îl face pe rezervarea lui."}, {"t": "Check-out și bagajele la recepție", "s": "20261214T084500Z", "e": "20261214T090000Z", "loc": "The Posthouse Berlin, Hallesche Straße 10, 10963 Berlin", "d": "Lăsați bagajele la recepție și le luați pe la 13:00. Cumpărați biletul de grup 24h ABC (include drumul la aeroport)."}, {"t": "Plecare spre aeroport", "s": "20261214T163000Z", "e": "20261214T173000Z", "loc": "KaDeWe, Tauentzienstraße 21-24, Berlin", "d": "U2 de la Wittenbergplatz până la Potsdamer Platz, apoi FEX până la Flughafen BER (19 min). Din gara de sub T1, urmați indicatoarele spre T2."}, {"t": "Zbor W4 3106 Berlin → București", "s": "20261214T202000Z", "e": "20261214T223000Z", "loc": "Flughafen BER, Terminal 2", "d": "Pleacă la 21:20 din BER T2 și ajunge la 00:30 în OTP. Fiți la poartă cu cel puțin 30 de minute înainte."}];
+const FOOD={"WeihnachtsZauber Gendarmenmarkt": [{"n": "Rausch Schokoladenhaus", "d": "ciocolată caldă cu vedere spre piață, deschis până la 20:00", "q": "Rausch Schokoladenhaus, Charlottenstraße 60, Berlin"}], "Plimbare pe Unter den Linden": [{"n": "Einstein Unter den Linden", "d": "cafenea vieneză clasică, cafea și șnițel", "q": "Einstein Unter den Linden, Unter den Linden 42, Berlin"}], "East Side Gallery": [{"n": "Burgermeister Schlesisches Tor", "d": "burgeri cunoscuți, sub podul de metrou, peste Oberbaumbrücke; se stă doar afară", "q": "Burgermeister, Oberbaumstraße 8, Berlin"}], "Prânz: Curry 36": [{"n": "Mustafa's Gemüse Kebap", "d": "cel mai faimos döner din Berlin, vizavi; coadă lungă", "q": "Mustafa's Gemüse Kebap, Mehringdamm, Berlin"}]};
+const gcalUrl=e=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t)+"&dates="+e.s+"/"+e.e+"&details="+encodeURIComponent(e.d+" Aplicația: https://thebratu.github.io/berlin/")+(e.loc?"&location="+encodeURIComponent(e.loc):"");
+function renderCal(){const el=$("#gcal");if(!el||el.dataset.done)return;el.dataset.done="1";
+  const fmt=s=>{const d=new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(9,11),+s.slice(11,13)));return d.toLocaleString("ro-RO",{timeZone:"Europe/Berlin",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};
+  el.innerHTML=GCAL.map(e=>`<li><a href="${gcalUrl(e)}" target="_blank" rel="noopener"><span>${esc(e.t)}</span><small>${fmt(e.s)} (ora Berlinului)</small></a></li>`).join("")}
+function foodList(s){const raw=s.m!=null&&s.m!==""?String(s.m).split(/\s*;\s*/).filter(Boolean).map(x=>{const[n,...d]=x.split(/\s+[—–-]\s+/);return{n:n.trim(),d:d.join(" – "),q:n.trim()+", Berlin"}}):(FOOD[s.n]||[]);return raw}
+function food(s){const L=foodList(s);if(!L.length)return"";
+  return`<div class="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg><div><b>Mâncare aproape:</b> ${L.map(x=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">${esc(x.n)}</a>${x.d?` <span>(${esc(x.d)})</span>`:""}`).join(" · ")}</div></div>`}
+async function prefetchPhotos(){
+  const titles=[...new Set(ALL.map(s=>s.w).filter(Boolean))];
+  for(const t of titles){const w=await wiki(t);if(w){try{await fetch(w.big,{mode:"no-cors"});if(w.src!==w.big)await fetch(w.src,{mode:"no-cors"})}catch(e){}}
+    await new Promise(r=>setTimeout(r,250))}}
+function startOffline(){
+  try{if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+  setTimeout(()=>{if(navigator.onLine!==false)prefetchPhotos()},4000)}
+
 const VIEWS=["acum","program","harta","info"];
 function route(keep){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"acum";
@@ -1339,7 +1398,7 @@ function route(keep){
 }
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const b=e.target.closest("#toProg");if(b){location.hash="program"}});
-renderClock();route();loadSheet();loadWx();setInterval(()=>loadWx(),30*60e3);
+renderClock();route();loadSheet();loadWx();startOffline();setInterval(()=>loadWx(),30*60e3);
 setInterval(()=>{renderClock();if((location.hash.slice(1)||"acum")==="acum"&&!manual){focus=null;renderAcum()}},60000);
 startGeo(false);
 }

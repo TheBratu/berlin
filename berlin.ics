@@ -1,0 +1,193 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Berlin 12-14 dec//RO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Berlin 12–14 dec
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:wizz-dus-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261211T111500Z
+DTEND:20261211T113000Z
+SUMMARY:Check-in online Wizz – dus (W4 3109)
+DESCRIPTION:Check-in-ul online\, gratuit\, se deschide acum (cu 24 de ore 
+ înainte). Fiecare îl face pe rezervarea lui\, pe wizzair.com sau în apl
+ icația Wizz. Aplicația: https://thebratu.github.io/berlin/
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Check-in online Wizz – dus (W4 3109)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zbor-dus-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261212T111500Z
+DTEND:20261212T133500Z
+SUMMARY:Zbor W4 3109 București → Berlin
+DESCRIPTION:Pleacă la 13:15 din OTP și aterizează la 14:35 la BER\, Term
+ inalul 2. Doar bagaj de mână 40×30×20 cm. Fiți la poartă cu cel puț
+ in 30 de minute înainte. Aplicația: https://thebratu.github.io/berlin/
+LOCATION:Aeroportul Henri Coandă (OTP)\, București
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zbor W4 3109 București → Berlin
+TRIGGER:-PT180M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zbor W4 3109 București → Berlin
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-in-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261212T144500Z
+DTEND:20261212T151500Z
+SUMMARY:Check-in la The Posthouse Berlin
+DESCRIPTION:Check-in de la 14:00\, mic-dejun inclus. De la Potsdamer Platz:
+  ~15 min pe jos sau S-Bahn până la Anhalter Bahnhof. Aplicația: https:/
+ /thebratu.github.io/berlin/
+LOCATION:The Posthouse Berlin\, Hallesche Straße 10\, 10963 Berlin
+URL:https://thebratu.github.io/berlin/
+END:VEVENT
+BEGIN:VEVENT
+UID:gendarmerie-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261212T193000Z
+DTEND:20261212T213000Z
+SUMMARY:Cină la Gendarmerie (rezervare 4 pers.)
+DESCRIPTION:La 2 minute de târgul de la Gendarmenmarkt. Tel. +49 30 767752
+ 70. Aplicația: https://thebratu.github.io/berlin/
+LOCATION:Hauptstadtrestaurant Gendarmerie\, Behrenstraße 42\, 10117 Berlin
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cină la Gendarmerie (rezervare 4 pers.)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reichstag-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261213T093000Z
+DTEND:20261213T103000Z
+SUMMARY:Cupola Reichstag (rezervare)
+DESCRIPTION:Veniți cu 15 minute înainte\, cu buletinul sau pașaportul. D
+ e la hotel: S-Bahn Anhalter Bahnhof → Brandenburger Tor (2 stații)\, ap
+ oi 5 min pe jos. Cumpărați biletul de grup 24h AB. Aplicația: https://t
+ hebratu.github.io/berlin/
+LOCATION:Reichstagsgebäude\, Platz der Republik 1\, 11011 Berlin
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cupola Reichstag (rezervare)
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:neues-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261213T121500Z
+DTEND:20261213T134500Z
+SUMMARY:Neues Museum – bustul Nefertiti (bilete)
+DESCRIPTION:Intrarea prin James-Simon-Galerie\, pe Bodestraße. Intrați î
+ n intervalul de 15 minute de pe bilet. Aplicația: https://thebratu.github
+ .io/berlin/
+LOCATION:Neues Museum\, Bodestraße 1-3\, 10178 Berlin
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Neues Museum – bustul Nefertiti (bilete)
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:circolo-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261213T193000Z
+DTEND:20261213T213000Z
+SUMMARY:Cină la Circolo Popolare (rezervare 4 pers.)
+DESCRIPTION:Pe Kudamm\, lângă Gedächtniskirche. De la Charlottenburg: au
+ tobuzul M45 până la Zoologischer Garten. Aplicația: https://thebratu.gi
+ thub.io/berlin/
+LOCATION:Circolo Popolare\, Kranzler Eck\, Kurfürstendamm\, Berlin
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cină la Circolo Popolare (rezervare 4 pers.)
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wizz-intors-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261213T202000Z
+DTEND:20261213T203500Z
+SUMMARY:Check-in online Wizz – întors (W4 3106)
+DESCRIPTION:Check-in-ul online pentru zborul de întoarcere se deschide acu
+ m. Fiecare îl face pe rezervarea lui. Aplicația: https://thebratu.github
+ .io/berlin/
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Check-in online Wizz – întors (W4 3106)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-out-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261214T084500Z
+DTEND:20261214T090000Z
+SUMMARY:Check-out și bagajele la recepție
+DESCRIPTION:Lăsați bagajele la recepție și le luați pe la 13:00. Cump
+ ărați biletul de grup 24h ABC (include drumul la aeroport). Aplicația: 
+ https://thebratu.github.io/berlin/
+LOCATION:The Posthouse Berlin\, Hallesche Straße 10\, 10963 Berlin
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Check-out și bagajele la recepție
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aeroport-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261214T163000Z
+DTEND:20261214T173000Z
+SUMMARY:Plecare spre aeroport
+DESCRIPTION:U2 de la Wittenbergplatz până la Potsdamer Platz\, apoi FEX p
+ ână la Flughafen BER (19 min). Din gara de sub T1\, urmați indicatoarel
+ e spre T2. Aplicația: https://thebratu.github.io/berlin/
+LOCATION:KaDeWe\, Tauentzienstraße 21-24\, Berlin
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plecare spre aeroport
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zbor-intors-berlin2026@thebratu.github.io
+DTSTAMP:20261203T145908Z
+DTSTART:20261214T202000Z
+DTEND:20261214T223000Z
+SUMMARY:Zbor W4 3106 Berlin → București
+DESCRIPTION:Pleacă la 21:20 din BER T2 și ajunge la 00:30 în OTP. Fiți 
+ la poartă cu cel puțin 30 de minute înainte. Aplicația: https://thebra
+ tu.github.io/berlin/
+LOCATION:Flughafen BER\, Terminal 2
+URL:https://thebratu.github.io/berlin/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zbor W4 3106 Berlin → București
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
