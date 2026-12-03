@@ -842,6 +842,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .facts summary{font-weight:700;cursor:pointer;min-height:28px}
 .facts p{margin:6px 0 0}
 .tl .facts{clear:right}
+
+.wx{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.wxi{width:28px;height:28px;flex:none;color:var(--ink)}
+.wxnow{display:flex;align-items:center;gap:12px;font-size:16px}
+.wxnow .wxi{width:40px;height:40px}
+.wxnow b{font:700 26px "Barlow Condensed",sans-serif;margin-right:2px}
+.wxnow small,.wxd small{display:block;color:var(--mut);font-size:13px}
+.wxdays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.wxd{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--bg);border-top:4px solid var(--c);text-align:center;font-size:14px}
+.wxd span{font-weight:600}
+.wxd b{font:700 17px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.wxs{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;color:var(--ink)}
+.wxs .wxi{width:24px;height:24px}
+.prog .wxs{margin-top:6px;color:var(--mut)}
 @keyframes sh{from{background-position:200% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.ph{animation:none}}
 
@@ -859,7 +873,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <section data-v="program" id="v-program">
   <div class="dsel" id="dsel-p"></div>
   <h2 class="dtitle" id="ptitle"></h2>
-  <p class="prog" id="pprog"></p>
+  <div class="prog" id="pprog"></div>
   <ol class="tl" id="tl"></ol>
 </section>
 
@@ -1054,7 +1068,7 @@ function renderAcum(){
   let leg="";
   if(prev&&prev.di===s.di&&!sameLL(prev.ll,s.ll)){const k=hav(prev.ll,s.ll);if(k>0.05&&k<15)leg=`<p class="note">De la oprirea anterioară: ${fmtKm(k)}${s.go==="walking"?` · ~${walkMin(k)} min pe jos`:""}</p>`}
   const live=me?(hav(me,s.ll)>50?`<p class="note">Când ajungeți în Berlin, aici apare distanța live până la oprire.</p>`:`<p class="note">Ești la <strong>${fmtKm(hav(me,s.ll))}</strong> de aici.</p>`):`<p class="note">Poziția ta și distanța live le vezi în Google Maps, la <strong>Navighează</strong>.</p>`;
-  $("#v-acum").innerHTML=head+`
+  $("#v-acum").innerHTML=`<div id="wxbox">${wxBlock()}</div>`+head+`
   <article class="sign">
     <div class="bar" style="background:${d.hex}"><span class="badge">${d.line}</span>${d.dn}, ${d.dl}</div>
     ${ph(s,"big")}
@@ -1062,6 +1076,7 @@ function renderAcum(){
       <div class="when">${s.t} · ${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div>
       <h2>${s.n}</h2>
       <p>${s.d}</p>
+      ${stopWx(s)}
       ${facts(s,true)}
       ${s.how?`<div class="how"><b>Cum ajungeți</b>${s.how}</div>`:""}
       ${leg}
@@ -1088,7 +1103,7 @@ function renderProgram(){
   day=defaultDay();dsel("#dsel-p",renderProgram);
   const d=D[day],ss=dayStops(day),nx=ALL[autoNext()],done=ss.filter(isVis).length;
   $("#ptitle").textContent=d.title;
-  $("#pprog").textContent=`${done} din ${ss.length} opriri bifate`;
+  $("#pprog").innerHTML=`${done} din ${ss.length} opriri bifate${dayWxLine(day)}`;
   $("#tl").innerHTML=ss.map(s=>`<li class="${s.big?"big":""} ${isVis(s)?"vis":""} ${nx&&nx.key===s.key?"next":""}" style="--c:${d.hex}">
       <div class="t">${s.t}</div><div class="rail"><span class="dot"></span></div>
       <div class="c">${ph(s)}<div class="k">${s.k}${s.res?'<span class="res">Rezervare</span>':""}</div><h3>${s.n}</h3><p>${s.d}</p>${facts(s,false)}
@@ -1280,6 +1295,39 @@ function hydrate(root){(root||document).querySelectorAll(".ph[data-w]:not([data-
 const ph=(s,cls)=>s.w?`<div class="ph ${cls||""}" data-w="${s.w}"></div>`:"";
 const facts=(s,open)=>s.f?`<details class="facts"${open?" open":""}><summary>Știați că…</summary><p>${s.f}</p></details>`:"";
 
+// ---------- Vremea (Open-Meteo, fără cheie) ----------
+const WX_URL="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.405&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Europe%2FBerlin&forecast_days=16";
+let WX=store.get("bwx",null);
+const TRIP_DATES=["2026-12-12","2026-12-13","2026-12-14"];
+function wxKind(c){c=+c;if(c===0)return"sun";if(c<=2)return"partly";if(c===3)return"cloud";if(c===45||c===48)return"fog";if(c>=71&&c<=77||c===85||c===86)return"snow";if(c>=95)return"storm";if(c>=51)return"rain";return"cloud"}
+function wxLabel(c){c=+c;if(c===0)return"Senin";if(c<=2)return"Parțial noros";if(c===3)return"Înnorat";if(c===45||c===48)return"Ceață";if(c>=51&&c<=57)return"Burniță";if(c===66||c===67)return"Ploaie înghețată";if(c>=61&&c<=65)return"Ploaie";if(c>=71&&c<=77)return"Ninsoare";if(c>=80&&c<=82)return"Averse";if(c===85||c===86)return"Averse de ninsoare";if(c>=95)return"Furtună";return"Înnorat"}
+const WXI={
+ sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+ partly:'<path d="M8 3.5v1.5M3.5 8H5M4.8 4.8l1 1M12 6.5A4 4 0 0 0 5 9"/><path d="M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 8 19Z"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.4 1.6A3.2 3.2 0 0 0 7 18Z"/>',
+ fog:'<path d="M7 13h10a4 4 0 0 0 0-8 6 6 0 0 0-11.4 1.6"/><path d="M4 17h16M6 21h12"/>',
+ rain:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.4 1.6A3.2 3.2 0 0 0 7 15Z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+ snow:'<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.4 1.6A3.2 3.2 0 0 0 7 14Z"/><path d="M8 18v.01M12 20v.01M16 18v.01M10 22v.01M14 22v.01" stroke-width="3"/>',
+ storm:'<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.4 1.6A3.2 3.2 0 0 0 7 14Z"/><path d="m12 15-2 4h4l-2 4"/>'};
+const wxIcon=c=>`<svg class="wxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WXI[wxKind(c)]}</svg>`;
+const r0=v=>Math.round(+v);
+function dayWx(di){const j=WX&&WX.j;if(!j||!j.daily)return null;const i=j.daily.time.indexOf(TRIP_DATES[di]);if(i<0)return null;const d=j.daily;
+  return{code:d.weather_code[i],max:d.temperature_2m_max[i],min:d.temperature_2m_min[i],pp:d.precipitation_probability_max?d.precipitation_probability_max[i]:null,sunset:d.sunset?String(d.sunset[i]).slice(11,16):""}}
+function hourWx(di,t){const j=WX&&WX.j;if(!j||!j.hourly)return null;const i=j.hourly.time.indexOf(TRIP_DATES[di]+"T"+t.slice(0,2)+":00");if(i<0)return null;const h=j.hourly;
+  return{code:h.weather_code[i],temp:h.temperature_2m[i],pp:h.precipitation_probability?h.precipitation_probability[i]:null}}
+function wxBlock(){
+  if(!WX||!WX.j)return"";const c=WX.j.current;
+  const now=c?`<div class="wxnow">${wxIcon(c.weather_code)}<div><b>${r0(c.temperature_2m)}°</b> în Berlin acum · ${wxLabel(c.weather_code)}<small>Se simte ca ${r0(c.apparent_temperature)}° · vânt ${r0(c.wind_speed_10m)} km/h</small></div></div>`:"";
+  const days=D.map((d,i)=>{const w=dayWx(i);return w?`<div class="wxd" style="--c:${d.hex}"><span>${d.dn}</span>${wxIcon(w.code)}<b>${r0(w.max)}° / ${r0(w.min)}°</b><small>${w.pp!=null?w.pp+"% ploaie":wxLabel(w.code)}</small></div>`:""}).join("");
+  return`<section class="wx" aria-label="Vremea">${now}${days?`<div class="wxdays">${days}</div>`:`<p class="note">Prognoza pentru 12–14 decembrie apare cu cel mult 16 zile înainte.</p>`}</section>`}
+function stopWx(s){const w=hourWx(s.di,s.t);if(!w)return"";return`<p class="wxs">${wxIcon(w.code)}<span>La ${s.t}: <b>${r0(w.temp)}°</b>, ${wxLabel(w.code).toLowerCase()}${w.pp!=null?`, ${w.pp}% șanse de precipitații`:""}</span></p>`}
+function dayWxLine(di){const w=dayWx(di);if(!w)return"";return`<p class="wxs">${wxIcon(w.code)}<span>${wxLabel(w.code)}, <b>${r0(w.max)}° / ${r0(w.min)}°</b>${w.pp!=null?`, până la ${w.pp}% șanse de precipitații`:""}${w.sunset?` · apus ${w.sunset}`:""}</span></p>`}
+async function loadWx(force){
+  if(!force&&WX&&Date.now()-WX.t<30*60e3)return;
+  try{const r=await fetch(WX_URL);if(!r.ok)return;const j=await r.json();if(!j||!j.daily)return;WX={t:Date.now(),j};store.set("bwx",WX);
+    const v=location.hash.slice(1)||"acum";if(v==="acum"&&!manual)renderAcum();else if(v==="acum"){const el=$("#wxbox");if(el)el.innerHTML=wxBlock()}if(v==="program")renderProgram()}catch(e){}
+}
+
 const VIEWS=["acum","program","harta","info"];
 function route(keep){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"acum";
@@ -1291,7 +1339,7 @@ function route(keep){
 }
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const b=e.target.closest("#toProg");if(b){location.hash="program"}});
-renderClock();route();loadSheet();
+renderClock();route();loadSheet();loadWx();setInterval(()=>loadWx(),30*60e3);
 setInterval(()=>{renderClock();if((location.hash.slice(1)||"acum")==="acum"&&!manual){focus=null;renderAcum()}},60000);
 startGeo(false);
 }
