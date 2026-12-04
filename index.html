@@ -63,7 +63,7 @@ svg{flex:none}
 .hr b{color:var(--hink);font-weight:600}
 #hwx{display:inline-flex;align-items:center;gap:4px}
 #hwx .wxi{width:22px;height:22px;color:var(--hink)}
-.lb{display:inline-grid;place-items:center;min-width:32px;height:24px;padding:0 5px;border-radius:4px;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.01em}
+.lb{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:6px;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.01em}
 
 /* day switcher, iOS segmented style */
 .hdays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;margin:2px auto 12px;max-width:720px;border-radius:13px;background:var(--hsoft)}
@@ -71,7 +71,7 @@ svg{flex:none}
 .hdays button{display:grid;justify-items:center;gap:3px;padding:7px 4px 6px;border:0;border-radius:10px;background:transparent;cursor:pointer;color:var(--hink)}
 .hdays button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .hdays .dn{display:flex;align-items:center;gap:7px;font-weight:600;font-size:16px}
-.hdays .lb{min-width:28px;height:21px;font-size:14px}
+.hdays .lb{min-width:21px;height:21px;font-size:14px}
 .hdays .dw{display:flex;align-items:center;gap:3px;font-size:13px;color:inherit;opacity:.72;font-variant-numeric:tabular-nums}
 .hdays .dw .wxi{width:17px;height:17px}
 
@@ -952,7 +952,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #lmap{position:absolute;inset:0;background:light-dark(#e8e6e1,#1d1d1d);z-index:0}
 .mchips{position:absolute;top:10px;left:10px;right:64px;display:flex;gap:6px;z-index:500;pointer-events:none}
 .mchips button{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 8px;border-radius:12px;border:0;background:#fff;color:#000;font:600 15px var(--sans);box-shadow:0 1px 5px rgba(0,0,0,.22);cursor:pointer}
-.mchips button .lb{min-width:28px;height:21px;font-size:14px}
+.mchips button .lb{min-width:21px;height:21px;font-size:14px}
 .mchips button.on{background:#000;color:#fff}
 .mctl{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:500}
 .mbtn{width:44px;height:44px;border-radius:12px;border:0;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 1px 5px rgba(0,0,0,.22);cursor:pointer}
@@ -1075,7 +1075,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 const HOTEL={q:"The Posthouse Berlin, Hallesche Straße 10, Berlin",ll:[52.4996,13.3853]};
 const BER={q:"Flughafen BER Terminal 2",ll:[52.3644,13.5103]};
 const D=[
-{id:"sam",dn:"Sâmbătă",dl:"12 dec",line:"U2",col:"var(--d0)",hex:"#da421e",title:"Sosire, Brandenburg și Gendarmenmarkt",stops:[
+{id:"sam",dn:"Sâmbătă",dl:"12 dec",line:"1",col:"var(--d0)",hex:"#da421e",title:"Sosire, Brandenburg și Gendarmenmarkt",stops:[
  {t:"14:35",n:"Aterizare la BER, Terminalul 2",w:"Berlin_Brandenburg_Airport",f:"Aeroportul trebuia deschis în 2011, dar s-a deschis abia pe 31 octombrie 2020, după nouă ani de întârzieri și costuri de câteva ori peste buget.",k:"Zbor",q:BER.q,ll:BER.ll,go:"walking",d:"Zborul W4 3109 din OTP. Aveți doar bagaj de mână, deci ieșiți direct. Gara e sub Terminalul 1, la 5 minute pe jos din T2: urmați indicatoarele „Bahn”.",how:"Cumpărați 4 bilete ABC (5 € / pers.) de la automat sau din aplicația BVG, apoi luați FEX spre Berlin Hbf și coborâți la Potsdamer Platz (19 min, tren la fiecare 15 min)."},
  {t:"15:45",n:"Check-in la The Posthouse",w:"",f:"",k:"Hotel",q:HOTEL.q,ll:HOTEL.ll,go:"walking",d:"Lăsați bagajele și luați o pauză scurtă. Check-in-ul e de la 14:00; la recepție se poate cere taxa de oraș și o garanție. Telefon hotel: +49 30 8010660. Pe la 15:50 apune soarele și se aprind luminile.",how:"De la Potsdamer Platz: ~15 min pe jos spre sud, sau S-Bahn o stație până la Anhalter Bahnhof plus 5 min pe jos."},
  {t:"16:45",n:"Târgul de iarnă de la Potsdamer Platz",w:"Potsdamer_Platz",f:"Înainte de război era una dintre cele mai aglomerate intersecții din Europa; aici a funcționat, din 1924, unul dintre primele semafoare de pe continent, iar o replică a lui stă și azi în piață. Între 1961 și 1989, Zidul trecea chiar prin mijlocul ei, iar locul a rămas un teren viran până la reconstrucția din anii '90.",k:"Târg",big:1,q:"Potsdamer Platz, Berlin",ll:[52.5096,13.376],go:"walking",d:"Primul vin fiert, între turnurile de sticlă. E un târg modern, bun pentru încălzire, nu pentru stat mult.",how:"~15 min pe jos de la hotel, spre nord."},
@@ -1087,7 +1087,7 @@ const D=[
  {t:"22:45",n:"Checkpoint Charlie, în drum spre hotel",w:"Checkpoint_Charlie",f:"„Charlie” vine de la litera C din alfabetul NATO: era al treilea punct de control al Aliaților. În octombrie 1961, tancuri americane și sovietice au stat aici față în față aproape 16 ore. Ghereta de azi e o replică.",k:"Plimbare",q:"Checkpoint Charlie, Berlin",ll:[52.5075,13.3904],go:"walking",d:"Pe jos pe Friedrichstraße (~10 min): fostul punct de trecere dintre Est și Vest, luminat noaptea. De aici mai sunt ~12 minute până la hotel.",how:"Dacă sunteți obosiți, luați U6 de la Kochstraße/Checkpoint Charlie până la Hallesches Tor (o stație, cu bilet simplu AB)."},
  {t:"23:05",n:"Înapoi la hotel",w:"",f:"",k:"Hotel",q:"The Posthouse Berlin, Hallesche Straße 10, Berlin",ll:[52.4996,13.3853],go:"walking",d:"Noapte bună. Mâine micul-dejun e de la 8:30, iar plecarea la 9:25."}
 ]},
-{id:"dum",dn:"Duminică",dl:"13 dec",line:"U6",col:"var(--d1)",hex:"#8c6dab",title:"Insula Muzeelor, Alexanderplatz, Reichstag seara și Kudamm",stops:[
+{id:"dum",dn:"Duminică",dl:"13 dec",line:"2",col:"var(--d1)",hex:"#8c6dab",title:"Insula Muzeelor, Alexanderplatz, Reichstag seara și Kudamm",stops:[
  {t:"08:30",n:"Mic-dejun la hotel",w:"",f:"",k:"Hotel",q:"The Posthouse Berlin, Hallesche Straße 10, Berlin",ll:[52.4996,13.3853],go:"walking",d:"Micul-dejun e inclus. Plecați pe la 9:25 spre Insula Muzeelor."},
  {t:"10:00",n:"Neues Museum: bustul Nefertiti",w:"Neues_Museum",f:"Bustul Nefertiti a fost descoperit în 1912 la Amarna, de echipa arheologului Ludwig Borchardt, iar Egiptul cere de ani buni returnarea lui. Clădirea, ruinată în război, a fost redeschisă în 2009 de arhitectul David Chipperfield, care a lăsat la vedere urmele gloanțelor.",k:"Muzeu",big:1,res:1,q:"Neues Museum, Bodestraße 1-3, Berlin",ll:[52.5206,13.3978],go:"transit",d:"Bustul Nefertiti, vechi de 3.300 de ani, și colecția de Egipt antic. Biletul costă 14 € și se ia online, pentru intervalul de la 10:00; după aceea stați cât vreți. Cam 1,5 ore.",how:"Plecare la 9:25. Cumpărați biletul de grup 24h AB (35,30 € pentru toți) și validați-l. U6 de la Hallesches Tor până la Friedrichstraße (~10 min), apoi ~12 min pe jos. Intrarea e prin James-Simon-Galerie, pe Bodestraße."},
  {t:"12:00",n:"Catedrala din Berlin (Berliner Dom)",w:"Berlin_Cathedral",f:"Cea mai mare biserică din Berlin, construită între 1894 și 1905. A fost grav avariată în război și restaurată până în 1993. În criptă sunt zeci de sarcofage ale dinastiei Hohenzollern.",k:"Obiectiv",big:1,q:"Berliner Dom, Berlin",ll:[52.5191,13.401],go:"walking",d:"Duminica, Catedrala se vizitează de la ora 12. Biletul, cam 15 €, include urcarea pe cupolă (panoramă de la 50 m) și cripta Hohenzollernilor. Cam o oră.",how:"3 minute pe jos de la Neues Museum, peste Lustgarten."},
@@ -1099,7 +1099,7 @@ const D=[
  {t:"20:30",n:"Cină la Circolo Popolare",w:"Kurf\u00fcrstendamm",f:"Kranzler Eck, colțul unde e restaurantul, poartă numele Cafenelei Kranzler, unul dintre simbolurile Berlinului de Vest. Kurfürstendamm a fost pe vremuri un drum de călărie spre pavilionul de vânătoare al principilor electori.",k:"Cină",res:1,q:"Circolo Popolare, Kurfürstendamm 19, Berlin",ll:[52.5034,13.3318],go:"walking",d:"Trattoria Big Mamma din Kranzler Eck, pe Kudamm, deschisă pe 20 noiembrie 2026. E nouă și foarte căutată, așa că rezervați din timp. Pizza, paste, decor maximalist.",how:"~5 min pe jos de la Breitscheidplatz, pe Kudamm."},
  {t:"22:30",n:"Înapoi la hotel",w:"",f:"",k:"Hotel",q:"The Posthouse Berlin, Hallesche Straße 10, Berlin",ll:[52.4996,13.3853],go:"transit",d:"U1 de la Kurfürstendamm până la Hallesches Tor (direct, ~15 min), apoi 5 min pe jos. Biletul de grup e încă valabil.",how:"Mâine: check-out și bagajele la recepție."}
 ]},
-{id:"lun",dn:"Luni",dl:"14 dec",line:"U8",col:"var(--d2)",hex:"#2a5fa8",title:"Zidul, Topographie, KaDeWe, Charlottenburg și zborul",stops:[
+{id:"lun",dn:"Luni",dl:"14 dec",line:"3",col:"var(--d2)",hex:"#2a5fa8",title:"Zidul, Topographie, KaDeWe, Charlottenburg și zborul",stops:[
  {t:"08:30",n:"Mic-dejun și check-out",w:"",f:"",k:"Hotel",q:"The Posthouse Berlin, Hallesche Straße 10, Berlin",ll:[52.4996,13.3853],go:"walking",d:"Faceți check-out pe la 9:45 și lăsați bagajele la recepție. Le luați după prânz."},
  {t:"10:20",n:"Zidul Berlinului: East Side Gallery",w:"East_Side_Gallery",f:"Cel mai lung segment rămas din Zid, de aproximativ 1,3 km, a fost pictat în 1990 de peste 100 de artiști din 21 de țări. Cea mai fotografiată lucrare e „Sărutul frățesc” dintre Brejnev și Honecker, pictată de Dmitri Vrubel.",k:"Obiectiv",big:1,q:"East Side Gallery, Mühlenstraße, Berlin",ll:[52.505,13.4397],go:"transit",d:"Cel mai lung segment rămas din Zid: 1,3 km de picturi, printre ele și „Sărutul frățesc”. Mergeți de la Oberbaumbrücke spre Ostbahnhof. Cam o oră.",how:"Cumpărați biletul de grup 24h ABC (37,70 €, include drumul la aeroport). U1 de la Hallesches Tor până la Warschauer Straße (direct, ~15 min)."},
  {t:"12:00",n:"Prânz: Curry 36",w:"Currywurst",f:"Currywurstul a fost inventat la Berlin în 1949 de Herta Heuwer, care a amestecat ketchup cu curry primit de la soldații britanici. Curry 36, de pe Mehringdamm, e unul dintre cele mai cunoscute locuri unde se mănâncă.",k:"Prânz",q:"Curry 36, Mehringdamm 36, Berlin",ll:[52.4936,13.388],go:"transit",d:"Currywurst clasic berlinez, la 10 minute de hotel. Pentru ceva mai așezat, pe Bergmannstraße, alături, sunt multe localuri.",how:"U1 înapoi până la Hallesches Tor (~15 min), apoi 8 min pe jos pe Mehringdamm."},
