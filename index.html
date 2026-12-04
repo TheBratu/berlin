@@ -229,6 +229,40 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 .gcal span{display:block;font-weight:600;font-size:15px}.gcal small{color:var(--mut);font-size:14px}
 .src{margin:24px 4px 0;font-size:14px;color:var(--mut)}
 
+
+
+/* bilete și confirmări */
+.dc{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--ok);color:#fff;font-size:13px;font-weight:600;vertical-align:1px}
+.dc[hidden]{display:none}
+.dgrid{display:flex;flex-wrap:wrap;gap:8px}
+.dthumb{width:72px;height:96px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:pointer}
+.dthumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dpdf{display:grid;place-items:center;align-content:center;gap:4px;height:100%;padding:6px;font-weight:700;color:#c5221f;font-size:15px}
+.dpdf small{font-weight:400;color:var(--mut);font-size:11px;line-height:1.2;word-break:break-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dadd{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px dashed var(--mut);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;align-self:center}
+.dadd svg{width:18px;height:18px}
+.dadd input{display:none!important}
+.todo label.ok b{text-decoration:none;color:var(--ink)}
+.rb .docs+.small{margin-top:10px}
+.todo li>.docs{padding:0 16px 14px 56px}
+.todo li>.docs .dadd{min-height:38px;font-size:14px}
+.stt{display:inline-block;margin-top:5px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px}
+.stt.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.stt.wait{background:color-mix(in srgb,#e8a400 22%,transparent);color:light-dark(#8a5a00,#f5c04a)}
+.todo input:disabled{cursor:default;opacity:1}
+.dq{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;border-radius:14px;border:0;background:var(--hsoft);color:var(--hink);font:600 16px var(--sans);cursor:pointer}
+.dq[hidden]{display:none}
+.dq .ri{color:currentColor;width:22px;height:22px}
+.viewer{position:fixed;inset:0;z-index:2000;background:#000;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.viewer[hidden]{display:none}
+.vbar,.vfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}
+.vbar span{font-size:15px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbody{flex:1;display:grid;place-items:center;overflow:auto;padding:0 8px}
+.vbody img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.vbody iframe{width:100%;height:100%;border:0;background:#fff}
+.vbtn{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font:600 15px var(--sans);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.vbtn.del{background:rgba(234,67,53,.85)}
+
 /* motion: only in answer to a tap, plus the pulse on the live next stop */
 @media (prefers-reduced-motion:no-preference){
  .sl.out-l{transform:translateX(-32px);opacity:0;transition:transform .14s ease-in,opacity .14s ease-in}
@@ -1021,6 +1055,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 </div>
 
+  <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Bilete și confirmări"></div>
   <nav class="tabs" aria-label="Secțiuni">
     <a class="tab" href="#acum" data-t="acum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Acum</a>
     <a class="tab" href="#program" data-t="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><circle cx="7" cy="7" r="2" fill="currentColor"/><circle cx="7" cy="17" r="2" fill="currentColor"/><path d="M12 7h8M12 17h8M12 12h5"/></svg>Program</a>
@@ -1077,10 +1112,10 @@ const D=[
 ]}];
 
 const CHK=[
- {id:"reich",t:"Cupola Reichstag · dum 13 dec, 17:45 (sau 18:00 / 18:15)",s:"Gratuit. Pentru fiecare dintre voi trebuie numele și data nașterii. Faceți-o acum, locurile de weekend se termină repede.",u:"https://www.bundestag.de/besuch/kuppel-besuch-245686",l:"Rezervare Bundestag"},
- {id:"gend",t:"Gendarmerie · sâm 12 dec, 19:00, 4 pers.",s:"Behrenstr. 42 · tel. +49 30 76775270",u:"https://www.opentable.com/hauptstadtrestaurant-gendarmerie",l:"Rezervare OpenTable"},
- {id:"circ",t:"Circolo Popolare · dum 13 dec, 20:30, 4 pers.",s:"Restaurant nou în Kranzler Eck, pe Kudamm. Căutați Berlin pe site-ul Big Mamma.",u:"https://www.bigmammagroup.com",l:"Site Big Mamma"},
- {id:"neues",t:"Bilete Neues Museum · dum 13 dec, 4 pers.",s:"14 € de persoană. Biletul e valabil toată ziua, fără interval de intrare. Biletele nu se pot anula.",u:"https://www.smb.museum/museen-einrichtungen/neues-museum/besuch-planen/preise-tickets/",l:"Bilete online"},
+ {id:"reich",st:"wait",doc:"dum|Cupola Reichstag",t:"Cupola Reichstag · dum 13 dec, 17:45 (sau 18:00 / 18:15)",s:"Cerere trimisă pe 4 dec pentru 4 persoane. Se așteaptă emailul de confirmare de la Bundestag, cu ora finală. Gratuit; la intrare, buletinul.",u:"https://www.bundestag.de/besuch/kuppel-besuch-245686",l:"Rezervare Bundestag"},
+ {id:"gend",st:"ok",doc:"sam|Cină la Gendarmerie",t:"Gendarmerie · sâm 12 dec, 19:00, 4 pers.",s:"Rezervat pe OpenTable, pe numele Eduard. Behrenstr. 42, tel. +49 30 76775270. Așteaptă maximum 15 minute.",u:"https://www.opentable.com/hauptstadtrestaurant-gendarmerie",l:"Rezervare OpenTable"},
+ {id:"circ",st:"ok",doc:"dum|Cină la Circolo Popolare",t:"Circolo Popolare · dum 13 dec, 20:30, 4 pers.",s:"Rezervat pe numele Eduard Bratu; masa e a voastră până la 23:15. Kurfürstendamm 19.",u:"https://www.bigmammagroup.com",l:"Site Big Mamma"},
+ {id:"neues",st:"ok",doc:"dum|Neues Museum: bustul Nefertiti",t:"Bilete Neues Museum · dum 13 dec, 4 pers.",s:"Cumpărate: 4 bilete normale, 56 € în total, valabile toată ziua. Biletele sunt în emailul lui Edi.",u:"https://www.smb.museum/museen-einrichtungen/neues-museum/besuch-planen/preise-tickets/",l:"Bilete online"},
  {id:"tv",t:"Opțional: Turnul TV · dum 13 dec, ~15:30",s:"Doar dacă prognoza e senină. Biletele Fast View pornesc de la 20 €.",u:"https://www.visitberlin.de/en/tickets-berlin-tv-tower-and-restaurant-sphere",l:"Bilete"},
  {id:"ci1",t:"Check-in online Wizz, dus",s:"Se deschide vineri, 11 dec, la 13:15. Fiecare își face check-in-ul pe rezervarea lui."},
  {id:"ci2",t:"Check-in online Wizz, întors",s:"Se deschide duminică, 13 dec, la 21:20."},
@@ -1128,6 +1163,7 @@ const RIC={
  how:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/>',
  fact:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
  food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/>',
+ ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M14.5 7.5v2M14.5 11v2M14.5 14.5v2"/>',
  route:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h4a3 3 0 0 0 3-3V8a3 3 0 0 1 3-3"/>'};
 const ico=k=>`<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIC[k]}</svg>`;
 const LIVE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7Z"/></svg>';
@@ -1145,6 +1181,7 @@ function rows(s,extra){
   if(s.f)r.push(xrow(s.key+"|f",ico("fact"),"Știați că…",`<p>${s.f}</p>`));
   const F=foodList(s);
   if(F.length)r.push(xrow(s.key+"|m",ico("food"),"Unde mâncați aproape",F.map(x=>`<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">${esc(x.n)}</a>${x.d?`<br><span class="small">${esc(x.d)}</span>`:""}</p>`).join("")));
+  r.push(xrow(s.key+"|docs",ico("ticket"),`Bilete și confirmări <span class="dc" data-dc="${esc(docKey(s))}" hidden></span>`,`<div class="docs" data-docs="${esc(docKey(s))}"></div><p class="small">Se păstrează doar pe telefonul tău și se deschid și fără internet. Pune aici capturi de ecran cu biletele, rezervările sau confirmările.</p>`));
   if(extra)r.push(extra);
   return r.length?`<div class="group">${r.join("")}</div>`:"";
 }
@@ -1179,12 +1216,13 @@ function renderAcum(dir){
       <div class="when"><b>${s.t}</b><span id="rel">${relTxt(s)}</span>${s.res?'<em class="tag">Rezervare</em>':""}</div>
       <p class="live" id="live">${liveTxt(s)}</p>
       <div class="acts"><a class="go" href="${nav(s)}" target="_blank" rel="noopener">${PIN}Navighează</a><button type="button" class="vis ${v?"on":""}" id="fVis" aria-pressed="${v}">${TICKC}<span>${v?"Vizitat":"Am fost"}</span></button></div>
+      <button type="button" class="dq" id="docsBtn" data-k="${esc(docKey(s))}" hidden>${ico("ticket")}<span></span></button>
     </div>
   </div>
   <div class="day"><p><b>${d.title}</b><span>${done} din ${ss.length}</span></p>${strip(s.di,focus)}</div>
   <div class="detail ${cls}">${stopBody(s,route)}</div>`;
   justVis=null;
-  hydrate($("#v-acum"));
+  hydrate($("#v-acum"));fillDocs($("#v-acum"));
   const st=$("#strip"),cur=st.querySelector("li.sel");if(cur)st.scrollLeft=cur.offsetLeft-st.clientWidth/2+cur.offsetWidth/2;
   st.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.a;if(i!==focus){manual=true;goTo(i,i>focus?1:-1)}});
   const fn=$("#fNow");if(fn)fn.onclick=()=>{const t=Math.min(ni,ALL.length-1);manual=false;goTo(t,t>focus?1:-1)};
@@ -1211,7 +1249,7 @@ function renderDays(){const el=$("#hdays");
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>setDay(+b.dataset.i))}
 function setDay(i){if(i===day||i<0||i>2)return;const dir=i>day?1:-1;day=i;store.set("bday",day);openKey=null;$("#scroller").scrollTop=0;renderProgram(dir)}
 function progBody(s){const v=isVis(s);return stopBody(s)+`<div class="btns"><a class="btn pri" href="${nav(s)}" target="_blank" rel="noopener">${PIN} Navighează</a><button type="button" class="btn ${v?"on":""}" data-vk="${s.key}" aria-pressed="${v}">${TICKC} ${v?"Vizitat":"Am fost"}</button></div>`}
-function wireBody(c,s){hydrate(c);const b=c.querySelector("[data-vk]");if(b)b.onclick=()=>{const was=isVis(s);setVis(s,!was);buzz();justVis=was?null:s.key;renderProgram()}}
+function wireBody(c,s){hydrate(c);fillDocs(c);const b=c.querySelector("[data-vk]");if(b)b.onclick=()=>{const was=isVis(s);setVis(s,!was);buzz();justVis=was?null:s.key;renderProgram()}}
 function renderProgram(dir){
   day=defaultDay();renderDays();
   const d=D[day],ss=dayStops(day),nx=ALL[autoNext()],done=ss.filter(isVis).length;
@@ -1348,12 +1386,43 @@ function startGeo(user){
 
 function renderChk(){
   renderSrc();renderCal();
-  const st=store.get("bchk",{}),dn=CHK.filter(c=>st[c.id]).length;
+  const st=store.get("bchk",{}),on=c=>c.st==="ok"||!!st[c.id],dn=CHK.filter(on).length;
   $("#chkn").textContent=`${dn} din ${CHK.length}`;$("#chkm").style.width=dn/CHK.length*100+"%";
-  $("#chk").innerHTML=CHK.map(c=>{const[t,w]=c.t.split(" · ");return`<li><label class="${st[c.id]?"done":""}"><input type="checkbox" data-id="${c.id}" ${st[c.id]?"checked":""}><span><b>${t}</b>${w?`<span class="w">${w}</span>`:""}<small>${c.s}</small>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${c.l}</a>`:""}</span></label></li>`}).join("");
-  $("#chk").querySelectorAll("input").forEach(i=>i.onchange=()=>{const s=store.get("bchk",{});s[i.dataset.id]=i.checked;store.set("bchk",s);buzz();renderChk();if(i.checked){const n=$(`#chk input[data-id="${i.dataset.id}"]`);if(n)n.classList.add("pop")}});
+  $("#chk").innerHTML=CHK.map(c=>{const[t,w]=c.t.split(" · "),o=on(c);return`<li><label class="${o?"done":""} ${c.st==="ok"?"ok":""}"><input type="checkbox" data-id="${c.id}" ${o?"checked":""} ${c.st==="ok"?"disabled":""}><span><b>${t}</b>${w?`<span class="w">${w}</span>`:""}${c.st?`<span class="stt ${c.st}">${c.st==="ok"?"Confirmat":"Se așteaptă confirmarea"}</span>`:""}<small>${c.s}</small>${c.u&&c.st!=="ok"?`<a href="${c.u}" target="_blank" rel="noopener">${c.l}</a>`:""}</span></label>${c.doc?`<div class="docs" data-docs="${esc(c.doc)}"></div>`:""}</li>`}).join("");
+  $("#chk").querySelectorAll("input:not([disabled])").forEach(i=>i.onchange=()=>{const s=store.get("bchk",{});s[i.dataset.id]=i.checked;store.set("bchk",s);buzz();renderChk();if(i.checked){const n=$(`#chk input[data-id="${i.dataset.id}"]`);if(n)n.classList.add("pop")}});
   document.querySelectorAll("#v-info details.row").forEach(d=>{if(OPEN.has(d.dataset.r))d.open=true});
+  fillDocs($("#chk"));
 }
+
+// ---------- Bilete și confirmări: salvate doar pe telefon (IndexedDB) ----------
+const docKey=s=>D[s.di].id+"|"+s.n;
+const DOCS=(()=>{let dbp=null;
+  const open=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open("berlin-docs",1);r.onupgradeneeded=()=>{const o=r.result.createObjectStore("docs",{keyPath:"id",autoIncrement:true});o.createIndex("stop","stop")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction("docs",m),q=f(t.objectStore("docs"));t.oncomplete=()=>res(q&&"result" in q?q.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
+  return{list:k=>tx("readonly",o=>o.index("stop").getAll(k)).then(a=>(a||[]).sort((x,y)=>x.added-y.added)),
+    add:(k,f)=>tx("readwrite",o=>o.add({stop:k,name:f.name||"document",type:f.type||"",blob:new Blob([f],{type:f.type||""}),added:Date.now()})),
+    del:id=>tx("readwrite",o=>o.delete(id))}})();
+const DURL=new Map();const durl=d=>{if(!DURL.has(d.id))DURL.set(d.id,URL.createObjectURL(d.blob));return DURL.get(d.id)};
+const isPdf=d=>/pdf/i.test(d.type)||/\.pdf$/i.test(d.name);
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+async function fillDocs(root){
+  if(!root)return;
+  for(const el of root.querySelectorAll("[data-docs]")){const k=el.dataset.docs;let L=[];try{L=await DOCS.list(k)}catch(e){el.innerHTML='<p class="small">Telefonul nu permite salvarea fișierelor aici.</p>';continue}
+    el.innerHTML=`<div class="dgrid">${L.map((d,i)=>`<button type="button" class="dthumb" data-i="${i}" aria-label="Deschide ${esc(d.name)}">${isPdf(d)?`<span class="dpdf">PDF<small>${esc(d.name.replace(/\.pdf$/i,""))}</small></span>`:`<img src="${durl(d)}" alt="">`}</button>`).join("")}<label class="dadd">${PLUS}<span>${L.length?"Mai adaugă":"Adaugă bilet sau confirmare"}</span><input type="file" accept="image/*,application/pdf" multiple hidden></label></div>`;
+    el.querySelectorAll(".dthumb").forEach(b=>b.onclick=()=>viewDocs(L,+b.dataset.i,k));
+    el.querySelector("input").onchange=async e=>{const fs=[...e.target.files];for(const f of fs){try{await DOCS.add(k,f)}catch(err){alertDoc()}}buzz();refreshDocs(k)}}
+  root.querySelectorAll("[data-dc]").forEach(async b=>{const L=await DOCS.list(b.dataset.dc).catch(()=>[]);b.textContent=L.length?String(L.length):"";b.hidden=!L.length});
+  const hb=root.querySelector("#docsBtn");if(hb){const L=await DOCS.list(hb.dataset.k).catch(()=>[]);hb.hidden=!L.length;hb.querySelector("span").textContent=L.length===1?"Biletul / confirmarea":`Biletele și confirmările (${L.length})`;hb.onclick=()=>viewDocs(L,0,hb.dataset.k)}}
+function alertDoc(){const v=$("#viewer");v.hidden=false;v.innerHTML='<div class="vbar"><span>Fișierul nu a putut fi salvat. Încearcă o captură de ecran.</span><button type="button" class="vbtn" id="vX">Închide</button></div>';$("#vX").onclick=()=>{v.hidden=true}}
+function refreshDocs(){fillDocs(document.body)}
+function viewDocs(L,i,k){const v=$("#viewer");if(!L.length)return;i=(i+L.length)%L.length;const d=L[i];
+  v.hidden=false;v.innerHTML=`<div class="vbar"><span>${esc(d.name)}${L.length>1?` · ${i+1} din ${L.length}`:""}</span><button type="button" class="vbtn" id="vX">Închide</button></div>
+  <div class="vbody">${isPdf(d)?`<iframe src="${durl(d)}" title="${esc(d.name)}"></iframe>`:`<img src="${durl(d)}" alt="${esc(d.name)}">`}</div>
+  <div class="vfoot">${L.length>1?'<button type="button" class="vbtn" id="vP">‹ Înapoi</button>':"<span></span>"}${isPdf(d)?`<a class="vbtn" href="${durl(d)}" target="_blank" rel="noopener">Deschide PDF-ul</a>`:""}<button type="button" class="vbtn del" id="vD">Șterge</button>${L.length>1?'<button type="button" class="vbtn" id="vN">Înainte ›</button>':"<span></span>"}</div>`;
+  const close=()=>{v.hidden=true;v.innerHTML=""};$("#vX").onclick=close;
+  if($("#vP"))$("#vP").onclick=()=>viewDocs(L,i-1,k);if($("#vN"))$("#vN").onclick=()=>viewDocs(L,i+1,k);
+  $("#vD").onclick=async()=>{const b=$("#vD");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Sigur ștergi?";return}await DOCS.del(d.id);const u=DURL.get(d.id);if(u){URL.revokeObjectURL(u);DURL.delete(d.id)}close();refreshDocs(k)}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#viewer").hidden){$("#viewer").hidden=true}});
 
 // ---------- Program din Google Sheet (CSV publicat) + fotografii Wikipedia ----------
 const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vRDD5zhBPOrez3DWGbGkxk3Z3wuu3TR7k-_uH2dHD0xBZeHlpRMj_6B0CZ2ZdOq7oheAnJ_yz7QLqL3/pub?output=csv";
