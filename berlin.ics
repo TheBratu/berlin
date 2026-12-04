@@ -7,7 +7,7 @@ X-WR-CALNAME:Berlin 12–14 dec
 X-WR-TIMEZONE:Europe/Berlin
 BEGIN:VEVENT
 UID:wizz-dus-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261211T111500Z
 DTEND:20261211T113000Z
 SUMMARY:Check-in online Wizz – dus (W4 3109)
@@ -23,7 +23,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:zbor-dus-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261212T111500Z
 DTEND:20261212T133500Z
 SUMMARY:Zbor W4 3109 București → Berlin
@@ -45,7 +45,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-in-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261212T144500Z
 DTEND:20261212T151500Z
 SUMMARY:Check-in la The Posthouse Berlin
@@ -57,12 +57,13 @@ URL:https://thebratu.github.io/berlin/
 END:VEVENT
 BEGIN:VEVENT
 UID:gendarmerie-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
-DTSTART:20261212T193000Z
-DTEND:20261212T213000Z
+DTSTAMP:20261204T093704Z
+DTSTART:20261212T180000Z
+DTEND:20261212T200000Z
 SUMMARY:Cină la Gendarmerie (rezervare 4 pers.)
-DESCRIPTION:La 2 minute de târgul de la Gendarmenmarkt. Tel. +49 30 767752
- 70. Aplicația: https://thebratu.github.io/berlin/
+DESCRIPTION:La 2 minute de târgul de la Gendarmenmarkt\, unde mergeți dup
+ ă cină (deschis sâmbăta până la 23:00). Tel. +49 30 76775270. Aplica
+ ția: https://thebratu.github.io/berlin/
 LOCATION:Hauptstadtrestaurant Gendarmerie\, Behrenstraße 42\, 10117 Berlin
 URL:https://thebratu.github.io/berlin/
 BEGIN:VALARM
@@ -73,7 +74,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:reichstag-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261213T161500Z
 DTEND:20261213T171500Z
 SUMMARY:Cupola Reichstag (rezervare)
@@ -92,7 +93,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:neues-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261213T090000Z
 DTEND:20261213T104500Z
 SUMMARY:Neues Museum – bustul Nefertiti (bilete)
@@ -110,14 +111,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:circolo-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261213T193000Z
 DTEND:20261213T213000Z
 SUMMARY:Cină la Circolo Popolare (rezervare 4 pers.)
 DESCRIPTION:Pe Kudamm\, lângă Gedächtniskirche. De la Charlottenburg: au
  tobuzul M45 până la Zoologischer Garten. Aplicația: https://thebratu.gi
  thub.io/berlin/
-LOCATION:Circolo Popolare\, Kranzler Eck\, Kurfürstendamm\, Berlin
+LOCATION:Circolo Popolare\, Kurfürstendamm 19\, 10719 Berlin
 URL:https://thebratu.github.io/berlin/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -127,7 +128,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wizz-intors-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261213T202000Z
 DTEND:20261213T203500Z
 SUMMARY:Check-in online Wizz – întors (W4 3106)
@@ -143,7 +144,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-out-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261214T084500Z
 DTEND:20261214T090000Z
 SUMMARY:Check-out și bagajele la recepție
@@ -160,7 +161,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aeroport-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261214T170000Z
 DTEND:20261214T180000Z
 SUMMARY:Plecare spre aeroport
@@ -179,7 +180,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:zbor-intors-berlin2026@thebratu.github.io
-DTSTAMP:20261204T093419Z
+DTSTAMP:20261204T093704Z
 DTSTART:20261214T202000Z
 DTEND:20261214T223000Z
 SUMMARY:Zbor W4 3106 Berlin → București
