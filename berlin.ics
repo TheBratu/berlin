@@ -7,7 +7,7 @@ X-WR-CALNAME:Berlin 12–14 dec
 X-WR-TIMEZONE:Europe/Berlin
 BEGIN:VEVENT
 UID:wizz-dus-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261211T111500Z
 DTEND:20261211T113000Z
 SUMMARY:Check-in online Wizz – dus (W4 3109)
@@ -23,7 +23,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:zbor-dus-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261212T111500Z
 DTEND:20261212T133500Z
 SUMMARY:Zbor W4 3109 București → Berlin
@@ -45,7 +45,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-in-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261212T144500Z
 DTEND:20261212T151500Z
 SUMMARY:Check-in la The Posthouse Berlin
@@ -57,7 +57,7 @@ URL:https://thebratu.github.io/berlin/
 END:VEVENT
 BEGIN:VEVENT
 UID:gendarmerie-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261212T180000Z
 DTEND:20261212T200000Z
 SUMMARY:Cină la Gendarmerie (rezervare 4 pers.)
@@ -74,7 +74,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:reichstag-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261213T164500Z
 DTEND:20261213T174500Z
 SUMMARY:Cupola Reichstag (rezervare)
@@ -93,7 +93,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:neues-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261213T090000Z
 DTEND:20261213T104500Z
 SUMMARY:Neues Museum – bustul Nefertiti (bilete)
@@ -112,7 +112,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:circolo-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261213T193000Z
 DTEND:20261213T213000Z
 SUMMARY:Cină la Circolo Popolare (rezervare 4 pers.)
@@ -129,7 +129,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wizz-intors-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261213T202000Z
 DTEND:20261213T203500Z
 SUMMARY:Check-in online Wizz – întors (W4 3106)
@@ -145,7 +145,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-out-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261214T084500Z
 DTEND:20261214T090000Z
 SUMMARY:Check-out și bagajele la recepție
@@ -162,26 +162,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aeroport-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
-DTSTART:20261214T170000Z
+DTSTAMP:20261214T084500Z
+DTSTART:20261214T170500Z
 DTEND:20261214T180000Z
-SUMMARY:Plecare spre aeroport
-DESCRIPTION:12 min pe jos până la U Sophie-Charlotte-Platz\, U2 până la
-  Potsdamer Platz\, apoi FEX până la Flughafen BER (19 min). Din gara de 
- sub T1\, urmați indicatoarele spre T2. Aplicația: https://thebratu.githu
- b.io/berlin/
-LOCATION:Weihnachtsmarkt Schloss Charlottenburg\, Spandauer Damm 22\, Berli
- n
+SUMMARY:Plecare spre aeroport (de la hotel\, cu bagajele)
+DESCRIPTION:Luați bagajele de la recepție\, apoi ~10 min pe jos până la
+  Potsdamer Platz și FEX până la Flughafen BER (19 min). Din gara de sub
+  T1\, urmați indicatoarele spre T2. De la Charlottenburg plecați la 17:2
+ 0 (U2 până la Mendelssohn-Bartholdy-Park). Aplicația: https://thebratu.
+ github.io/berlin/
+LOCATION:The Posthouse Berlin\, Hallesche Straße 10\, 10963 Berlin
 URL:https://thebratu.github.io/berlin/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Plecare spre aeroport
-TRIGGER:-PT20M
+DESCRIPTION:Plecare spre aeroport (de la hotel\, cu bagajele)
+TRIGGER:-PT45M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:zbor-intors-berlin2026@thebratu.github.io
-DTSTAMP:20261213T090138Z
+DTSTAMP:20261214T084500Z
 DTSTART:20261214T202000Z
 DTEND:20261214T223000Z
 SUMMARY:Zbor W4 3106 Berlin → București
